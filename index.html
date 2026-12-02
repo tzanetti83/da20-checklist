@@ -24,13 +24,13 @@
         :root {
             --bg-main: #F2F2F7;
             --bg-card: #FFFFFF;
-            --bg-input: #E3E3E8;
+            --bg-input: #E5E5EA;
             --bg-pill: #F2F2F7;
             --bg-header: rgba(242, 242, 247, 0.94);
             --text-primary: #0F172A;
             --text-secondary: #6E6E73;
             --border-color: #C6C6C8;
-            --border-subtle: rgba(198, 198, 200, 0.6);
+            --border-subtle: rgba(198, 198, 200, 0.65);
 
             --ios-blue: #007AFF;
             --ios-navy: #0A2540;
@@ -58,7 +58,7 @@
             --text-primary: #FFFFFF;
             --text-secondary: #98989D;
             --border-color: #38383A;
-            --border-subtle: rgba(56, 56, 58, 0.8);
+            --border-subtle: rgba(56, 56, 58, 0.85);
         }
 
         *, *::before, *::after {
@@ -74,7 +74,6 @@
             overflow-x: hidden;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
             font-family: var(--font-sans);
             background-color: var(--bg-main);
             color: var(--text-primary);
@@ -96,7 +95,6 @@
             cursor: pointer;
         }
 
-        /* Utility layout */
         .hidden { display: none !important; }
         .flex { display: flex; }
         .flex-col { flex-direction: column; }
@@ -116,7 +114,7 @@
             white-space: nowrap;
         }
 
-        /* Contenitore principale bloccato al 100% senza sbordi */
+        /* Contenitore Principale bloccato al 100% senza sbordi */
         #app-viewport {
             width: 100%;
             max-width: 100%;
@@ -127,7 +125,7 @@
             background-color: var(--bg-main);
         }
 
-        /* Viste esclusive: solo la vista attiva ha display: flex, le altre display: none */
+        /* Viste esclusive (display: none su inattive, display: flex su attiva) */
         .app-view {
             display: none;
             width: 100%;
@@ -145,7 +143,7 @@
 
         .view-inner {
             width: 100%;
-            max-width: 820px;
+            max-width: 920px;
             margin: 0 auto;
             display: flex;
             flex-direction: column;
@@ -166,7 +164,6 @@
         .home-header {
             padding-bottom: 12px;
             width: 100%;
-            max-width: 100%;
         }
 
         .header-top-row {
@@ -223,10 +220,10 @@
         }
 
         .main-title {
-            font-size: 28px;
+            font-size: 26px;
             font-weight: 800;
             letter-spacing: -0.02em;
-            line-height: 1.1;
+            line-height: 1.15;
         }
 
         .header-actions {
@@ -242,7 +239,7 @@
             gap: 5px;
             padding: 8px 12px;
             border-radius: 999px;
-            background: rgba(255, 59, 48, 0.13);
+            background: rgba(255, 59, 48, 0.14);
             color: var(--ios-red);
             font-size: 12px;
             font-weight: 700;
@@ -267,7 +264,6 @@
         .search-wrapper {
             position: relative;
             width: 100%;
-            max-width: 100%;
         }
 
         .search-icon {
@@ -282,7 +278,6 @@
 
         #global-search {
             width: 100%;
-            max-width: 100%;
             background-color: var(--bg-input);
             border: none;
             border-radius: 12px;
@@ -295,35 +290,53 @@
             box-shadow: 0 0 0 2px var(--ios-blue);
         }
 
-        /* Due Card Affiancate in cima alla Home */
-        .summary-grid {
+        /* =========================================================
+           GRIGLIA SUPERIORE A DUE COLONNE:
+           Sinistra (~28%): Stato Volo + Speeds & Stall compatte
+           Destra (~72%): Live GPS Map & Telemetry espansa
+           ========================================================= */
+        .top-cockpit-grid {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px;
+            grid-template-columns: 1fr;
+            gap: 10px;
             margin-bottom: 12px;
             width: 100%;
-            max-width: 100%;
+        }
+
+        @media (min-width: 560px) {
+            .top-cockpit-grid {
+                grid-template-columns: minmax(175px, 0.28fr) minmax(0, 0.72fr);
+                align-items: stretch;
+            }
+        }
+
+        .left-stacked-col {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-width: 0;
         }
 
         .flight-card {
             background: linear-gradient(135deg, #0A2540 0%, #0284C7 100%);
             color: #FFFFFF;
-            padding: 14px;
-            border-radius: 18px;
-            min-height: 100px;
+            padding: 11px 12px;
+            border-radius: 16px;
+            flex: 1;
+            min-height: 106px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.18);
+            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.2);
             min-width: 0;
-            max-width: 100%;
         }
 
         .speeds-card {
             background-color: var(--bg-card);
-            padding: 14px;
-            border-radius: 18px;
-            min-height: 100px;
+            padding: 11px 12px;
+            border-radius: 16px;
+            flex: 1;
+            min-height: 98px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -331,20 +344,20 @@
             cursor: pointer;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
             min-width: 0;
-            max-width: 100%;
             transition: transform 0.15s ease;
         }
 
-        .speeds-card:active { transform: scale(0.97); }
+        .speeds-card:active { transform: scale(0.98); }
 
         .aircraft-badge {
             font-family: var(--font-mono);
-            font-size: 10px;
+            font-size: 9px;
             font-weight: 800;
-            padding: 3px 7px;
+            padding: 2px 6px;
             border-radius: 6px;
             background: rgba(2, 132, 199, 0.14);
             color: var(--ios-sky);
+            white-space: nowrap;
         }
 
         html.dark .aircraft-badge {
@@ -353,8 +366,8 @@
         }
 
         .card-icon-circle {
-            width: 32px;
-            height: 32px;
+            width: 26px;
+            height: 26px;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -368,7 +381,7 @@
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.25);
             overflow: hidden;
-            margin-bottom: 6px;
+            margin: 6px 0 5px 0;
         }
 
         .progress-fill-green {
@@ -378,7 +391,219 @@
         }
 
         /* =========================================================
-           PANNELLO FREQUENCIES & TOWER CLEARANCE + PENCIL SCRATCHPAD
+           PANNELLO DESTRO: LIVE GPS MAP & TELEMETRY (~72% LARGHEZZA)
+           ========================================================= */
+        .gps-panel-card {
+            background-color: var(--bg-card);
+            border-radius: 16px;
+            padding: 11px 12px;
+            border: 1px solid rgba(2, 132, 199, 0.25);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 8px;
+            min-width: 0;
+            min-height: 245px;
+        }
+
+        .gps-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .gps-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: var(--bg-input);
+            color: var(--text-secondary);
+        }
+
+        .gps-status-pill.live {
+            background: rgba(52, 199, 89, 0.16);
+            color: #15803D;
+        }
+        html.dark .gps-status-pill.live {
+            color: var(--ios-green);
+        }
+
+        .gps-status-pill.sim {
+            background: rgba(255, 149, 0, 0.18);
+            color: var(--ios-orange);
+        }
+
+        .gps-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        .gps-btn-row {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-gps-action {
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 5px 9px;
+            border-radius: 8px;
+            background: var(--ios-sky);
+            color: #FFFFFF;
+        }
+
+        .btn-gps-action.active-stop {
+            background: rgba(255, 59, 48, 0.16);
+            color: var(--ios-red);
+        }
+
+        .btn-gps-sim {
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 5px 8px;
+            border-radius: 8px;
+            background: var(--bg-input);
+            color: var(--text-secondary);
+        }
+
+        .btn-gps-sim.active {
+            background: rgba(255, 149, 0, 0.18);
+            color: var(--ios-orange);
+        }
+
+        .gps-map-viewport {
+            position: relative;
+            width: 100%;
+            flex: 1;
+            min-height: 155px;
+            border-radius: 13px;
+            overflow: hidden;
+            background: #07192C;
+            border: 1px solid var(--border-subtle);
+        }
+
+        #gps-radar-canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+        }
+
+        .map-overlay-controls {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            z-index: 5;
+        }
+
+        .map-ctrl-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            color: #FFFFFF;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .map-ctrl-btn.active {
+            background: var(--ios-sky);
+            border-color: #7DD3FC;
+        }
+
+        .map-overlay-bottom {
+            position: absolute;
+            left: 8px;
+            right: 8px;
+            bottom: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .map-coord-badge {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: rgba(15, 23, 42, 0.78);
+            color: #E2E8F0;
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .btn-clear-track {
+            pointer-events: auto;
+            font-family: var(--font-mono);
+            font-size: 9.5px;
+            font-weight: 800;
+            padding: 3px 7px;
+            border-radius: 6px;
+            background: rgba(255, 59, 48, 0.85);
+            color: #FFFFFF;
+        }
+
+        /* Telemetria Aeronautica 3 box */
+        .telemetry-strip {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 6px;
+        }
+
+        .telem-cell {
+            background: var(--bg-input);
+            border-radius: 10px;
+            padding: 5px 8px;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .telem-label {
+            font-family: var(--font-mono);
+            font-size: 9px;
+            font-weight: 800;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        .telem-val {
+            font-family: var(--font-mono);
+            font-size: 13.5px;
+            font-weight: 800;
+            color: var(--text-primary);
+            white-space: nowrap;
+        }
+
+        /* =========================================================
+           PANNELLO FREQUENCIES & TOWER CLEARANCE + APPLE PENCIL
            ========================================================= */
         .comms-card {
             background-color: var(--bg-card);
@@ -388,7 +613,6 @@
             border: 1px solid rgba(2, 132, 199, 0.24);
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
             width: 100%;
-            max-width: 100%;
             min-width: 0;
         }
 
@@ -409,7 +633,6 @@
             flex-direction: column;
             gap: 10px;
             width: 100%;
-            max-width: 100%;
             min-width: 0;
         }
 
@@ -422,10 +645,9 @@
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 8px;
             width: 100%;
-            max-width: 100%;
         }
 
-        @media (min-width: 520px) {
+        @media (min-width: 540px) {
             .comms-grid-5 {
                 grid-template-columns: repeat(5, minmax(0, 1fr));
             }
@@ -436,10 +658,9 @@
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 8px;
             width: 100%;
-            max-width: 100%;
         }
 
-        @media (min-width: 520px) {
+        @media (min-width: 540px) {
             .comms-grid-4 {
                 grid-template-columns: repeat(4, minmax(0, 1fr));
             }
@@ -453,7 +674,6 @@
             flex-direction: column;
             border: 1.5px solid transparent;
             min-width: 0;
-            max-width: 100%;
         }
 
         .cockpit-field:focus-within {
@@ -480,7 +700,6 @@
 
         .cockpit-input {
             width: 100%;
-            max-width: 100%;
             min-width: 0;
             background: transparent;
             border: none;
@@ -500,7 +719,6 @@
 
         .cockpit-textarea {
             width: 100%;
-            max-width: 100%;
             min-width: 0;
             background: transparent;
             border: none;
@@ -526,7 +744,6 @@
             flex-wrap: wrap;
             gap: 6px;
             width: 100%;
-            max-width: 100%;
         }
 
         .clr-chip {
@@ -577,7 +794,6 @@
             flex-direction: column;
             gap: 7px;
             width: 100%;
-            max-width: 100%;
             min-width: 0;
         }
 
@@ -639,7 +855,6 @@
         .pencil-canvas-wrap {
             position: relative;
             width: 100%;
-            max-width: 100%;
             min-width: 0;
             height: 155px;
             border-radius: 10px;
@@ -656,7 +871,6 @@
         #pencil-canvas {
             display: block;
             width: 100%;
-            max-width: 100%;
             height: 100%;
             touch-action: none;
             cursor: crosshair;
@@ -670,7 +884,7 @@
             font-size: 9px;
             font-weight: 700;
             color: var(--text-secondary);
-            opacity: 0.7;
+            opacity: 0.75;
             pointer-events: none;
             text-align: right;
         }
@@ -691,7 +905,6 @@
             overflow: hidden;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
             width: 100%;
-            max-width: 100%;
             min-width: 0;
         }
 
@@ -741,7 +954,6 @@
             color: var(--ios-green);
         }
 
-        /* Colori Sezioni */
         .bg-sec-sky { background-color: #0284C7; }
         .bg-sec-blue { background-color: #007AFF; }
         .bg-sec-navy { background-color: #1E3A8A; }
@@ -773,7 +985,6 @@
             top: 0;
             z-index: 20;
             width: 100%;
-            max-width: 100%;
             background-color: var(--bg-header);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
@@ -794,7 +1005,7 @@
 
         .detail-body {
             width: 100%;
-            max-width: 820px;
+            max-width: 920px;
             margin: 0 auto;
             flex: 1;
             padding-top: 12px;
@@ -814,7 +1025,6 @@
             border: 1.5px solid transparent;
             box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
             width: 100%;
-            max-width: 100%;
             min-width: 0;
             cursor: pointer;
         }
@@ -824,7 +1034,6 @@
             background-color: rgba(52, 199, 89, 0.06);
         }
 
-        /* Spunta circolare stile iOS */
         .ios-checkbox {
             width: 26px;
             height: 26px;
@@ -895,7 +1104,6 @@
             color: var(--ios-green);
         }
 
-        /* Banner Verde Completamento Fase */
         .completed-banner {
             margin-top: 16px;
             padding: 16px;
@@ -905,7 +1113,6 @@
             text-align: center;
             box-shadow: 0 8px 20px rgba(52, 199, 89, 0.25);
             width: 100%;
-            max-width: 100%;
         }
 
         .btn-next-phase {
@@ -929,7 +1136,6 @@
             left: 0;
             right: 0;
             width: 100%;
-            max-width: 100%;
             background-color: var(--bg-header);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
@@ -942,7 +1148,7 @@
         }
 
         .subview-footer-inner {
-            max-width: 820px;
+            max-width: 920px;
             margin: 0 auto;
             display: flex;
             align-items: center;
@@ -955,7 +1161,6 @@
            ========================================================= */
         .speeds-table {
             width: 100%;
-            max-width: 100%;
             border-collapse: collapse;
             font-family: var(--font-mono);
             font-size: 14px;
@@ -998,7 +1203,6 @@
             box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
         }
 
-        /* Toast feedback */
         #toast {
             position: fixed;
             top: calc(14px + var(--safe-top));
@@ -1044,7 +1248,7 @@
                                     <span id="offline-status-text">OFFLINE READY</span>
                                 </span>
                             </div>
-                            <h1 class="main-title">DA20-C1</h1>
+                            <h1 class="main-title">DA20-C1 Normal Procedure</h1>
                         </div>
 
                         <div class="header-actions">
@@ -1078,40 +1282,111 @@
 
                 <!-- Contenuto Principale Home -->
                 <div id="home-content" class="flex-col flex-1 w-full">
-                    <!-- Due Card Affiancate: Stato Volo + Speeds & Stall -->
-                    <div class="summary-grid">
-                        <!-- Card 1: Stato Volo -->
-                        <div class="flight-card">
-                            <div class="flex justify-between items-start">
-                                <div class="card-icon-circle" style="background: rgba(255,255,255,0.2);">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+
+                    <!-- GRIGLIA SUPERIORE A DUE COLONNE -->
+                    <div class="top-cockpit-grid">
+                        <!-- Colonna Sinistra (~28%): Stato Volo + Speeds & Stall impilate -->
+                        <div class="left-stacked-col">
+                            <!-- Card 1: Stato Volo -->
+                            <div class="flight-card">
+                                <div class="flex justify-between items-start" style="gap: 6px;">
+                                    <div class="flex items-center min-w-0" style="gap: 6px;">
+                                        <div class="card-icon-circle" style="background: rgba(255,255,255,0.2);">
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+                                        </div>
+                                        <div class="min-w-0">
+                                            <div class="truncate" style="font-size: 12px; font-weight: 800; line-height: 1.15;">Stato Volo</div>
+                                            <div class="truncate" style="font-family: var(--font-mono); font-size: 10px; opacity: 0.9;">Fasi: <span id="completed-phases-count">0/15</span></div>
+                                        </div>
+                                    </div>
+                                    <span id="total-progress-text" class="shrink-0" style="font-family: var(--font-mono); font-size: 18px; font-weight: 800; line-height: 1;">0%</span>
                                 </div>
-                                <span id="total-progress-text" style="font-family: var(--font-mono); font-size: 20px; font-weight: 800;">0%</span>
+                                <div>
+                                    <div class="progress-track">
+                                        <div id="total-progress-bar" class="progress-fill-green" style="width: 0%;"></div>
+                                    </div>
+                                    <div class="flex justify-between" style="font-size: 10px; font-weight: 600; opacity: 0.94; gap: 4px;">
+                                        <span class="truncate">Voci</span>
+                                        <span id="total-checked-count" class="shrink-0" style="font-family: var(--font-mono);">0/110</span>
+                                    </div>
+                                </div>
                             </div>
-                            <div>
-                                <div class="progress-track">
-                                    <div id="total-progress-bar" class="progress-fill-green" style="width: 0%;"></div>
+
+                            <!-- Card 2: Speeds & Stall -->
+                            <div onclick="showView('speeds-view')" class="speeds-card" role="button" tabindex="0">
+                                <div class="flex justify-between items-center" style="gap: 4px;">
+                                    <div class="card-icon-circle bg-sec-sky" style="color: #fff;">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+                                    </div>
+                                    <span class="aircraft-badge">KIAS • STALL</span>
                                 </div>
-                                <span style="font-size: 12px; font-weight: 600; opacity: 0.94;">Stato Volo (<span id="total-checked-count">0/110</span>)</span>
+                                <div>
+                                    <div class="flex items-center justify-between" style="margin-bottom: 2px; gap: 4px;">
+                                        <span class="truncate" style="font-weight: 800; font-size: 13.5px;">Speeds & Stall</span>
+                                        <svg class="shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                                    </div>
+                                    <div class="truncate" style="font-family: var(--font-mono); font-size: 9.5px; color: var(--text-secondary); font-weight: 700;">
+                                        VR 50 • VY 75/68 • VNE 164
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
-                        <!-- Card 2: Speeds & Stall -->
-                        <div onclick="showView('speeds-view')" class="speeds-card" role="button" tabindex="0">
-                            <div class="flex justify-between items-start">
-                                <div class="card-icon-circle bg-sec-sky" style="color: #fff;">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+                        <!-- Colonna Destra (~72%): Live GPS Map & Telemetry -->
+                        <section class="gps-panel-card" aria-label="Live GPS Map and Telemetry">
+                            <div class="gps-top-bar">
+                                <div class="flex items-center" style="gap: 6px;">
+                                    <span style="font-weight: 800; font-size: 13px;">Live GPS Map</span>
+                                    <span id="gps-status-pill" class="gps-status-pill">
+                                        <span class="gps-dot"></span>
+                                        <span id="gps-status-text">STANDBY</span>
+                                    </span>
                                 </div>
-                                <span class="aircraft-badge">KIAS</span>
+
+                                <div class="gps-btn-row">
+                                    <button type="button" id="btn-gps-toggle" onclick="toggleRealGPS()" class="btn-gps-action">Avvia GPS</button>
+                                    <button type="button" id="btn-gps-sim" onclick="toggleSimulatedGPS()" class="btn-gps-sim">Demo</button>
+                                </div>
                             </div>
-                            <div class="flex items-center justify-between">
-                                <span style="font-weight: 800; font-size: 15px;">Speeds & Stall</span>
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+
+                            <!-- Viewport Mappa Cartografica + Radar Vettoriale Offline -->
+                            <div class="gps-map-viewport" id="gps-map-viewport">
+                                <canvas id="gps-radar-canvas"></canvas>
+
+                                <!-- Controlli Zoom / Stile Mappa / Centra -->
+                                <div class="map-overlay-controls">
+                                    <button type="button" id="btn-map-center" onclick="recenterMap()" class="map-ctrl-btn active" title="Centra su aeromobile">◎</button>
+                                    <button type="button" onclick="zoomMap(1)" class="map-ctrl-btn" title="Zoom In">+</button>
+                                    <button type="button" onclick="zoomMap(-1)" class="map-ctrl-btn" title="Zoom Out">−</button>
+                                    <button type="button" id="btn-map-layer" onclick="toggleMapLayerMode()" class="map-ctrl-btn" title="Alterna Mappa / Radar">M</button>
+                                </div>
+
+                                <!-- Coordinate + Pulisci Traccia -->
+                                <div class="map-overlay-bottom">
+                                    <span id="gps-coords-display" class="map-coord-badge">44° 11.7' N  012° 04.2' E</span>
+                                    <button type="button" onclick="clearGPSTrack()" class="btn-clear-track">Pulisci Traccia</button>
+                                </div>
                             </div>
-                        </div>
+
+                            <!-- Telemetria Aeronautica -->
+                            <div class="telemetry-strip">
+                                <div class="telem-cell">
+                                    <span class="telem-label">GS (KT)</span>
+                                    <span id="telem-gs" class="telem-val">--</span>
+                                </div>
+                                <div class="telem-cell">
+                                    <span class="telem-label">ALT (FT)</span>
+                                    <span id="telem-alt" class="telem-val">--</span>
+                                </div>
+                                <div class="telem-cell">
+                                    <span class="telem-label">TRK (°)</span>
+                                    <span id="telem-hdg" class="telem-val">---°</span>
+                                </div>
+                            </div>
+                        </section>
                     </div>
 
-                    <!-- Pannello Full-Width: Frequencies & Tower Clearance + Apple Pencil -->
+                    <!-- PANNELLO FULL-WIDTH: FREQUENCIES & TOWER CLEARANCE + APPLE PENCIL -->
                     <section class="comms-card" aria-label="Frequencies and Tower Clearance">
                         <div class="comms-header">
                             <div onclick="toggleCommsPanel()" class="flex items-center flex-1 min-w-0" style="gap: 9px; cursor: pointer;">
@@ -1163,7 +1438,7 @@
                             <!-- Parametri ATC -->
                             <div class="comms-grid-4">
                                 <div class="cockpit-field">
-                                    <label for="comm-qnh" class="cockpit-label">QNH</label>
+                                    <label for="comm-qnh" class="cockpit-label">QNH (hPa)</label>
                                     <input type="text" id="comm-qnh" data-comm="qnh" inputmode="numeric" placeholder="1013" class="cockpit-input">
                                 </div>
                                 <div class="cockpit-field">
@@ -1194,7 +1469,7 @@
                             <!-- Campo Note Testuale -->
                             <div class="cockpit-field">
                                 <div class="flex justify-between items-center" style="margin-bottom: 3px;">
-                                    <label for="comm-clearance" class="cockpit-label" style="margin-bottom: 0;">NOTE CLEARANCE</label>
+                                    <label for="comm-clearance" class="cockpit-label" style="margin-bottom: 0;">TOWER / ATC CLEARANCE</label>
                                     <span style="font-family: var(--font-mono); font-size: 9px; color: var(--text-secondary);">AUTO-SAVED</span>
                                 </div>
                                 <textarea id="comm-clearance" data-comm="clearance" rows="2" placeholder="Es. Taxi HP A RWY 12, Wind 130/08kt..." class="cockpit-textarea"></textarea>
@@ -1204,7 +1479,7 @@
                             <div class="pencil-box" aria-label="Apple Pencil Scratchpad">
                                 <div class="pencil-toolbar">
                                     <div class="pencil-tool-group">
-                                        <span class="cockpit-label" style="margin-bottom: 0;">SCRATCHPAD</span>
+                                        <span class="cockpit-label" style="margin-bottom: 0;">APPLE PENCIL</span>
                                         <button type="button" id="p-color-blue" onclick="setPencilColor('#007AFF', 'p-color-blue')" class="pencil-color-dot active" style="background:#007AFF;" aria-label="Blu Cockpit"></button>
                                         <button type="button" id="p-color-ink" onclick="setPencilColor('auto-ink', 'p-color-ink')" class="pencil-color-dot" style="background:var(--text-primary);" aria-label="Inchiostro"></button>
                                         <button type="button" id="p-color-red" onclick="setPencilColor('#FF3B30', 'p-color-red')" class="pencil-color-dot" style="background:#FF3B30;" aria-label="Rosso"></button>
@@ -1267,7 +1542,7 @@
                             <span id="detail-phase-badge" style="font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: var(--text-secondary);">FASE 1 DI 15</span>
                             <h2 id="detail-title" class="truncate" style="font-size: 20px; font-weight: 800; line-height: 1.2;">BEFORE STARTING ENGINE</h2>
                         </div>
-                        <span id="detail-counter" class="shrink-0" style="font-family: var(--font-mono); font-size: 17px; font-weight: 800; color: var(--text-secondary);">0/14</span>
+                        <span id="detail-counter" class="shrink-0" style="font-family: var(--font-mono); font-size: 17px; font-weight: 800; color: var(--text-secondary);">0/13</span>
                     </div>
 
                     <div class="phase-progress-track">
@@ -1474,7 +1749,7 @@
                 }
             } catch (_) {}
 
-            const CACHE_NAME = 'da20-c1-offline-cache-v4';
+            const CACHE_NAME = 'da20-c1-offline-cache-v5';
             const selfHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 
             if ('caches' in window && location.protocol.startsWith('http')) {
@@ -1513,7 +1788,7 @@
         /* =========================================================
            2. DATI COMPLETI DA20-C1 NORMAL PROCEDURE (15 FASI ESATTE)
            ========================================================= */
-        const STORAGE_KEY = 'da20_c1_normal_procedure_offline_v4';
+        const STORAGE_KEY = 'da20_c1_normal_procedure_offline_v5';
 
         const SEC_COLORS = {
             sky: { bgClass: 'bg-sec-sky', textClass: 'text-sec-sky' },
@@ -1625,26 +1900,26 @@
             },
             {
                 id: 'phase_7',
-                name: 'ENTERING RWY',
-                color: 'orange',
+                name: 'LINE UP',
+                color: 'sky',
                 items: [
-                    { id: 'p7_1', num: '1.', control: 'TAXI LTS', action: 'ON', critical: false },
-                    { id: 'p7_2', num: '2.', control: 'LDG LTS (when cleared)', action: 'ON', critical: false },
-                    { id: 'p7_3', num: '3.', control: 'TRANSPONDER', action: 'ON/ALT', critical: true },
-                    { id: 'p7_4', num: '4.', control: 'RWY/FINAL', action: 'CHECK CLEAR', critical: true }
+                    { id: 'p7_1', num: '1.', control: 'BRAKES', action: 'APPLY', critical: false },
+                    { id: 'p7_2', num: '2.', control: 'THROTTLE', action: '1500Rpm', critical: false },
+                    { id: 'p7_3', num: '3.', control: 'DIRECTIONAL', action: 'QFU', critical: true },
+                    { id: 'p7_4', num: '4.', control: 'COMPASS', action: 'QFU±5°', critical: false },
+                    { id: 'p7_5', num: '5.', control: 'ENGINE INSTRUMENTS', action: 'CHECK', critical: false },
+                    { id: 'p7_6', num: '6.', control: 'WARNING LTS', action: 'CHECK OFF', critical: true }
                 ]
             },
             {
                 id: 'phase_8',
-                name: 'LINE UP',
-                color: 'sky',
+                name: 'ENTERING RWY',
+                color: 'orange',
                 items: [
-                    { id: 'p8_1', num: '1.', control: 'BRAKES', action: 'APPLY', critical: false },
-                    { id: 'p8_2', num: '2.', control: 'THROTTLE', action: '1500Rpm', critical: false },
-                    { id: 'p8_3', num: '3.', control: 'DIRECTIONAL', action: 'QFU', critical: true },
-                    { id: 'p8_4', num: '4.', control: 'COMPASS', action: 'QFU±5°', critical: false },
-                    { id: 'p8_5', num: '5.', control: 'ENGINE INSTRUMENTS', action: 'CHECK', critical: false },
-                    { id: 'p8_6', num: '6.', control: 'WARNING LTS', action: 'CHECK OFF', critical: true }
+                    { id: 'p8_1', num: '1.', control: 'TAXI LTS', action: 'ON', critical: false },
+                    { id: 'p8_2', num: '2.', control: 'LDG LTS (when cleared)', action: 'ON', critical: false },
+                    { id: 'p8_3', num: '3.', control: 'TRANSPONDER', action: 'ON/ALT', critical: true },
+                    { id: 'p8_4', num: '4.', control: 'RWY/FINAL', action: 'CHECK CLEAR', critical: true }
                 ]
             },
             {
@@ -1667,10 +1942,10 @@
                 name: 'CRUISE',
                 color: 'sky',
                 items: [
-                    { id: 'p10_1', num: '1.', control: 'THROTTLE', action: '2400Rpm', critical: false },
-                    { id: 'p10_2', num: '2.', control: 'MIXTURE', action: 'AS REQUIRED', critical: false },
-                    { id: 'p10_3', num: '3.', control: 'FLAPS', action: 'CRUISE', critical: false },
-                    { id: 'p10_4', num: '4.', control: 'FUEL PUMP (above 1000ft)', action: 'CHECK OFF', critical: false },
+                    { id: 'p10_1', num: '1.', control: 'FUEL PUMP (above 1000ft)', action: 'CHECK OFF', critical: false },
+                    { id: 'p10_2', num: '2.', control: 'THROTTLE', action: '2400Rpm', critical: false },
+                    { id: 'p10_3', num: '3.', control: 'MIXTURE', action: 'AS REQUIRED', critical: false },
+                    { id: 'p10_4', num: '4.', control: 'FLAPS', action: 'CRUISE', critical: false },
                     { id: 'p10_5', num: '5.', control: 'ENGINE INSTRUMENTS', action: 'GREEN ARC', critical: false },
                     { id: 'p10_6', num: '6.', control: 'TRIM', action: 'AS REQUIRED', critical: false }
                 ]
@@ -1745,7 +2020,7 @@
         ];
 
         /* =========================================================
-           3. STATO APPLICAZIONE, NAVIGAZIONE ESCLUSIVA E APPLE PENCIL
+           3. STATO APPLICAZIONE, NAVIGAZIONE ESCLUSIVA, GPS E PENCIL
            ========================================================= */
         const DEFAULT_COMMS = {
             atis: '',
@@ -1779,19 +2054,45 @@
         let activeStroke = null;
         let activePointerId = null;
 
+        // Stato Live GPS Map & Telemetry (Default: Aeroporto di Forlì LIPK)
+        const gpsState = {
+            mode: 'standby', // 'standby' | 'real' | 'sim'
+            watchId: null,
+            simTimer: null,
+            lat: 44.1948,
+            lon: 12.0701,
+            gsKt: null,
+            altFt: null,
+            hdg: 120,
+            zoom: 13,
+            centered: true,
+            useTiles: true,
+            panOffsetX: 0,
+            panOffsetY: 0,
+            track: [],
+            tileCache: new Map()
+        };
+
         document.addEventListener('DOMContentLoaded', () => {
             loadState();
             applyTheme();
             initCommsPanel();
             initPencilScratchpad();
+            initGPSMap();
             renderHome();
             setupSearch();
             updateConnectionIndicator();
-            window.addEventListener('online', updateConnectionIndicator);
-            window.addEventListener('offline', updateConnectionIndicator);
+            window.addEventListener('online', () => {
+                updateConnectionIndicator();
+                renderGPSCanvas();
+            });
+            window.addEventListener('offline', () => {
+                updateConnectionIndicator();
+                renderGPSCanvas();
+            });
         });
 
-        /* Navigazione esclusiva: display: none sulle viste inattive, display: flex solo su quella attiva */
+        /* Navigazione esclusiva: display: none sulle viste inattive, display: flex su quella attiva */
         function showView(viewId) {
             document.querySelectorAll('.app-view').forEach(v => {
                 v.classList.remove('active-view');
@@ -1805,7 +2106,10 @@
             if (viewId === 'home-view') {
                 activePhaseId = null;
                 renderHome();
-                requestAnimationFrame(() => resizePencilCanvas(true));
+                requestAnimationFrame(() => {
+                    resizePencilCanvas(true);
+                    resizeGPSCanvas();
+                });
             }
         }
 
@@ -1816,7 +2120,455 @@
         }
 
         /* =========================================================
-           FREQUENCIES & TOWER CLEARANCE
+           4. LIVE GPS MAP & TELEMETRY (CARTOGRAFICA + RADAR OFFLINE)
+           ========================================================= */
+        function initGPSMap() {
+            const canvas = document.getElementById('gps-radar-canvas');
+            if (!canvas) return;
+
+            resizeGPSCanvas();
+            window.addEventListener('resize', resizeGPSCanvas);
+
+            // Pan manuale sulla mappa quando non bloccata sul centro
+            let isDragging = false;
+            let lastX = 0;
+            let lastY = 0;
+
+            canvas.addEventListener('pointerdown', (e) => {
+                isDragging = true;
+                lastX = e.clientX;
+                lastY = e.clientY;
+                gpsState.centered = false;
+                document.getElementById('btn-map-center')?.classList.remove('active');
+            });
+
+            canvas.addEventListener('pointermove', (e) => {
+                if (!isDragging) return;
+                gpsState.panOffsetX += (e.clientX - lastX);
+                gpsState.panOffsetY += (e.clientY - lastY);
+                lastX = e.clientX;
+                lastY = e.clientY;
+                renderGPSCanvas();
+            });
+
+            const endDrag = () => { isDragging = false; };
+            canvas.addEventListener('pointerup', endDrag);
+            canvas.addEventListener('pointercancel', endDrag);
+        }
+
+        function resizeGPSCanvas() {
+            const canvas = document.getElementById('gps-radar-canvas');
+            if (!canvas) return;
+            const rect = canvas.getBoundingClientRect();
+            if (rect.width <= 0 || rect.height <= 0) return;
+
+            const dpr = Math.min(window.devicePixelRatio || 1, 3);
+            canvas.width = Math.round(rect.width * dpr);
+            canvas.height = Math.round(rect.height * dpr);
+            const ctx = canvas.getContext('2d');
+            if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            renderGPSCanvas();
+        }
+
+        function toggleRealGPS() {
+            if (gpsState.mode === 'real') {
+                stopAllGPS();
+                return;
+            }
+            stopAllGPS();
+
+            if (!('geolocation' in navigator)) {
+                showToast('GPS non supportato su questo dispositivo');
+                return;
+            }
+
+            gpsState.mode = 'real';
+            updateGPSStatusUI();
+            showToast('Ricerca segnale GPS in corso...');
+
+            gpsState.watchId = navigator.geolocation.watchPosition(
+                (pos) => {
+                    const { latitude, longitude, altitude, speed, heading } = pos.coords;
+                    const prevLat = gpsState.lat;
+                    const prevLon = gpsState.lon;
+
+                    gpsState.lat = latitude;
+                    gpsState.lon = longitude;
+                    gpsState.gsKt = (typeof speed === 'number' && !isNaN(speed)) ? Math.round(speed * 1.94384) : 0;
+                    gpsState.altFt = (typeof altitude === 'number' && !isNaN(altitude)) ? Math.round(altitude * 3.28084) : null;
+
+                    if (typeof heading === 'number' && !isNaN(heading)) {
+                        gpsState.hdg = Math.round(heading);
+                    } else if (gpsState.track.length > 0 && (prevLat !== latitude || prevLon !== longitude)) {
+                        gpsState.hdg = Math.round(computeBearing(prevLat, prevLon, latitude, longitude));
+                    }
+
+                    pushTrackPoint(latitude, longitude);
+                    updateTelemetryUI();
+                    renderGPSCanvas();
+                },
+                (err) => {
+                    showToast('GPS non disponibile: usa Demo o verifica permessi');
+                    stopAllGPS();
+                },
+                {
+                    enableHighAccuracy: true,
+                    maximumAge: 1000,
+                    timeout: 10000
+                }
+            );
+        }
+
+        function toggleSimulatedGPS() {
+            if (gpsState.mode === 'sim') {
+                stopAllGPS();
+                return;
+            }
+            stopAllGPS();
+
+            gpsState.mode = 'sim';
+            if (gpsState.track.length === 0) {
+                gpsState.lat = 44.1948;
+                gpsState.lon = 12.0701;
+                gpsState.hdg = 118;
+            }
+            gpsState.gsKt = 92;
+            gpsState.altFt = 2500;
+            pushTrackPoint(gpsState.lat, gpsState.lon);
+            updateGPSStatusUI();
+            updateTelemetryUI();
+            renderGPSCanvas();
+            showToast('Simulazione circuito DA20-C1 avviata');
+
+            let step = 0;
+            gpsState.simTimer = setInterval(() => {
+                step++;
+                // Virata dolce continua per simulare un circuito/traccia in volo
+                gpsState.hdg = (gpsState.hdg + 2.2) % 360;
+                const rad = (gpsState.hdg * Math.PI) / 180;
+                const distDeg = 0.00042;
+                gpsState.lat += Math.cos(rad) * distDeg;
+                gpsState.lon += (Math.sin(rad) * distDeg) / Math.cos((gpsState.lat * Math.PI) / 180);
+                gpsState.gsKt = Math.round(90 + Math.sin(step * 0.25) * 4);
+                gpsState.altFt = Math.round(2500 + Math.sin(step * 0.15) * 60);
+
+                pushTrackPoint(gpsState.lat, gpsState.lon);
+                updateTelemetryUI();
+                renderGPSCanvas();
+            }, 900);
+        }
+
+        function stopAllGPS() {
+            if (gpsState.watchId !== null && 'geolocation' in navigator) {
+                navigator.geolocation.clearWatch(gpsState.watchId);
+                gpsState.watchId = null;
+            }
+            if (gpsState.simTimer !== null) {
+                clearInterval(gpsState.simTimer);
+                gpsState.simTimer = null;
+            }
+            gpsState.mode = 'standby';
+            updateGPSStatusUI();
+        }
+
+        function pushTrackPoint(lat, lon) {
+            const last = gpsState.track[gpsState.track.length - 1];
+            if (!last || Math.hypot(lat - last.lat, lon - last.lon) > 0.00003) {
+                gpsState.track.push({ lat, lon });
+                if (gpsState.track.length > 400) gpsState.track.shift();
+            }
+        }
+
+        function clearGPSTrack() {
+            gpsState.track = gpsState.mode !== 'standby' ? [{ lat: gpsState.lat, lon: gpsState.lon }] : [];
+            renderGPSCanvas();
+            showToast('Traccia GPS azzerata');
+        }
+
+        function recenterMap() {
+            gpsState.centered = true;
+            gpsState.panOffsetX = 0;
+            gpsState.panOffsetY = 0;
+            document.getElementById('btn-map-center')?.classList.add('active');
+            renderGPSCanvas();
+        }
+
+        function zoomMap(delta) {
+            gpsState.zoom = Math.min(Math.max(gpsState.zoom + delta, 8), 16);
+            renderGPSCanvas();
+        }
+
+        function toggleMapLayerMode() {
+            gpsState.useTiles = !gpsState.useTiles;
+            const btn = document.getElementById('btn-map-layer');
+            if (btn) btn.textContent = gpsState.useTiles ? 'M' : 'R';
+            renderGPSCanvas();
+            showToast(gpsState.useTiles ? 'Vista Mappa Cartografica' : 'Vista Radar Vettoriale');
+        }
+
+        function updateGPSStatusUI() {
+            const pill = document.getElementById('gps-status-pill');
+            const text = document.getElementById('gps-status-text');
+            const btnReal = document.getElementById('btn-gps-toggle');
+            const btnSim = document.getElementById('btn-gps-sim');
+
+            pill.classList.remove('live', 'sim');
+            btnReal.classList.remove('active-stop');
+            btnSim.classList.remove('active');
+
+            if (gpsState.mode === 'real') {
+                pill.classList.add('live');
+                text.textContent = 'GPS LIVE';
+                btnReal.textContent = 'Ferma GPS';
+                btnReal.classList.add('active-stop');
+            } else if (gpsState.mode === 'sim') {
+                pill.classList.add('sim');
+                text.textContent = 'DEMO SIM';
+                btnReal.textContent = 'Avvia GPS';
+                btnSim.classList.add('active');
+            } else {
+                text.textContent = 'STANDBY';
+                btnReal.textContent = 'Avvia GPS';
+            }
+        }
+
+        function updateTelemetryUI() {
+            document.getElementById('gps-coords-display').textContent = formatAviationCoords(gpsState.lat, gpsState.lon);
+            document.getElementById('telem-gs').textContent = gpsState.gsKt !== null ? `${gpsState.gsKt} KT` : '--';
+            document.getElementById('telem-alt').textContent = gpsState.altFt !== null ? `${gpsState.altFt} FT` : '--';
+            const hdgStr = String(Math.round((gpsState.hdg + 360) % 360)).padStart(3, '0');
+            document.getElementById('telem-hdg').textContent = `${hdgStr}°`;
+        }
+
+        function formatAviationCoords(lat, lon) {
+            const latDir = lat >= 0 ? 'N' : 'S';
+            const lonDir = lon >= 0 ? 'E' : 'W';
+            const absLat = Math.abs(lat);
+            const absLon = Math.abs(lon);
+            const latDeg = Math.floor(absLat);
+            const latMin = ((absLat - latDeg) * 60).toFixed(1).padStart(4, '0');
+            const lonDeg = String(Math.floor(absLon)).padStart(3, '0');
+            const lonMin = ((absLon - Math.floor(absLon)) * 60).toFixed(1).padStart(4, '0');
+            return `${latDeg}° ${latMin}' ${latDir}  ${lonDeg}° ${lonMin}' ${lonDir}`;
+        }
+
+        function computeBearing(lat1, lon1, lat2, lon2) {
+            const toRad = d => (d * Math.PI) / 180;
+            const toDeg = r => (r * 180) / Math.PI;
+            const y = Math.sin(toRad(lon2 - lon1)) * Math.cos(toRad(lat2));
+            const x = Math.cos(toRad(lat1)) * Math.sin(toRad(lat2)) -
+                      Math.sin(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.cos(toRad(lon2 - lon1));
+            return (toDeg(Math.atan2(y, x)) + 360) % 360;
+        }
+
+        /* Conversione Web Mercator per allineamento preciso tra tile online e radar vettoriale offline */
+        function latLonToWorldPx(lat, lon, zoom) {
+            const scale = 256 * Math.pow(2, zoom);
+            const x = ((lon + 180) / 360) * scale;
+            const sinLat = Math.sin((lat * Math.PI) / 180);
+            const y = (0.5 - Math.log((1 + sinLat) / (1 - sinLat)) / (4 * Math.PI)) * scale;
+            return { x, y };
+        }
+
+        function getMapTile(z, x, y, dark) {
+            const maxTile = Math.pow(2, z);
+            const wrappedX = ((x % maxTile) + maxTile) % maxTile;
+            if (y < 0 || y >= maxTile) return null;
+
+            const themeTag = dark ? 'dark' : 'light';
+            const key = `${themeTag}_${z}_${wrappedX}_${y}`;
+            if (gpsState.tileCache.has(key)) {
+                return gpsState.tileCache.get(key);
+            }
+
+            if (!navigator.onLine) return null;
+
+            const img = new Image();
+            img.crossOrigin = 'anonymous';
+            const sub = ['a', 'b', 'c'][(wrappedX + y) % 3];
+            const stylePath = dark ? 'dark_all' : 'rastertiles/voyager';
+            img.src = `https://${sub}.basemaps.cartocdn.com/${stylePath}/${z}/${wrappedX}/${y}.png`;
+            img.onload = () => renderGPSCanvas();
+            img.onerror = () => { gpsState.tileCache.set(key, null); };
+            gpsState.tileCache.set(key, img);
+            return img;
+        }
+
+        function renderGPSCanvas() {
+            const canvas = document.getElementById('gps-radar-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            const rect = canvas.getBoundingClientRect();
+            const w = rect.width;
+            const h = rect.height;
+            if (w <= 0 || h <= 0) return;
+
+            const isDark = appState.darkMode;
+            ctx.clearRect(0, 0, w, h);
+
+            // Sfondo radar base
+            ctx.fillStyle = isDark ? '#061322' : '#E6F0F8';
+            ctx.fillRect(0, 0, w, h);
+
+            const centerWorld = latLonToWorldPx(gpsState.lat, gpsState.lon, gpsState.zoom);
+            const offsetX = gpsState.centered ? 0 : gpsState.panOffsetX;
+            const offsetY = gpsState.centered ? 0 : gpsState.panOffsetY;
+
+            const topLeftWorldX = centerWorld.x - w / 2 - offsetX;
+            const topLeftWorldY = centerWorld.y - h / 2 - offsetY;
+
+            let anyTileDrawn = false;
+
+            // 1. Disegno Tile Cartografici (se online e abilitati)
+            if (gpsState.useTiles && navigator.onLine) {
+                const startTileX = Math.floor(topLeftWorldX / 256);
+                const endTileX = Math.floor((topLeftWorldX + w) / 256);
+                const startTileY = Math.floor(topLeftWorldY / 256);
+                const endTileY = Math.floor((topLeftWorldY + h) / 256);
+
+                for (let tx = startTileX; tx <= endTileX; tx++) {
+                    for (let ty = startTileY; ty <= endTileY; ty++) {
+                        const tileImg = getMapTile(gpsState.zoom, tx, ty, isDark);
+                        if (tileImg && tileImg.complete && tileImg.naturalWidth > 0) {
+                            const drawX = Math.round(tx * 256 - topLeftWorldX);
+                            const drawY = Math.round(ty * 256 - topLeftWorldY);
+                            ctx.drawImage(tileImg, drawX, drawY, 256, 256);
+                            anyTileDrawn = true;
+                        }
+                    }
+                }
+            }
+
+            const acX = w / 2 + offsetX;
+            const acY = h / 2 + offsetY;
+
+            // 2. Griglia Radar Vettoriale Offline + Rosa dei Venti + Anelli Distanza NM
+            const metersPerPx = (156543.03392 * Math.cos((gpsState.lat * Math.PI) / 180)) / Math.pow(2, gpsState.zoom);
+            const pxPerNM = 1852 / metersPerPx;
+            const ringStepNM = gpsState.zoom >= 14 ? 1 : (gpsState.zoom >= 12 ? 2 : 5);
+
+            ctx.save();
+            ctx.strokeStyle = anyTileDrawn
+                ? (isDark ? 'rgba(56, 189, 248, 0.24)' : 'rgba(2, 132, 199, 0.22)')
+                : (isDark ? 'rgba(56, 189, 248, 0.28)' : 'rgba(2, 132, 199, 0.24)');
+            ctx.fillStyle = isDark ? 'rgba(125, 211, 252, 0.78)' : 'rgba(10, 37, 64, 0.72)';
+            ctx.font = 'bold 9px "SF Mono", monospace';
+            ctx.lineWidth = 1;
+
+            // Griglia cartesiana leggera se in modalità Radar pura / Offline
+            if (!anyTileDrawn) {
+                const gridStep = 36;
+                for (let gx = (acX % gridStep); gx < w; gx += gridStep) {
+                    ctx.beginPath();
+                    ctx.moveTo(gx, 0);
+                    ctx.lineTo(gx, h);
+                    ctx.stroke();
+                }
+                for (let gy = (acY % gridStep); gy < h; gy += gridStep) {
+                    ctx.beginPath();
+                    ctx.moveTo(0, gy);
+                    ctx.lineTo(w, gy);
+                    ctx.stroke();
+                }
+            }
+
+            // Anelli concentrici in Miglia Nautiche attorno all'aeromobile
+            for (let rIdx = 1; rIdx <= 3; rIdx++) {
+                const nm = rIdx * ringStepNM;
+                const radiusPx = nm * pxPerNM;
+                if (radiusPx > 18 && radiusPx < Math.max(w, h)) {
+                    ctx.beginPath();
+                    ctx.setLineDash([4, 4]);
+                    ctx.arc(acX, acY, radiusPx, 0, Math.PI * 2);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+                    ctx.fillText(`${nm} NM`, acX + 4, acY - radiusPx + 10);
+                }
+            }
+
+            // Indicatore Nord (Rosa dei Venti compatta in alto a sinistra)
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.75)';
+            ctx.beginPath();
+            ctx.arc(22, 22, 13, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#38BDF8';
+            ctx.textAlign = 'center';
+            ctx.fillText('N', 22, 19);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillText('↑', 22, 29);
+            ctx.restore();
+
+            // 3. Scia Breadcrumb Traccia GPS
+            if (gpsState.track.length > 1) {
+                ctx.save();
+                ctx.strokeStyle = '#34C759';
+                ctx.lineWidth = 3;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.beginPath();
+                gpsState.track.forEach((pt, idx) => {
+                    const wp = latLonToWorldPx(pt.lat, pt.lon, gpsState.zoom);
+                    const sx = wp.x - topLeftWorldX;
+                    const sy = wp.y - topLeftWorldY;
+                    if (idx === 0) ctx.moveTo(sx, sy);
+                    else ctx.lineTo(sx, sy);
+                });
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // 4. Linea di prua (Heading Vector) e Sagoma Aeromobile DA20-C1 orientata
+            ctx.save();
+            ctx.translate(acX, acY);
+            ctx.rotate((gpsState.hdg * Math.PI) / 180);
+
+            // Vettore prua tratteggiato
+            ctx.strokeStyle = '#FF9500';
+            ctx.lineWidth = 1.6;
+            ctx.setLineDash([4, 3]);
+            ctx.beginPath();
+            ctx.moveTo(0, -10);
+            ctx.lineTo(0, -48);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Alone posizione
+            ctx.fillStyle = 'rgba(2, 132, 199, 0.24)';
+            ctx.beginPath();
+            ctx.arc(0, 0, 15, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Sagoma aereo
+            ctx.fillStyle = '#FF9500';
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.moveTo(0, -12);
+            ctx.lineTo(3, -4);
+            ctx.lineTo(13, 1);
+            ctx.lineTo(13, 4);
+            ctx.lineTo(3, 2);
+            ctx.lineTo(2, 9);
+            ctx.lineTo(6, 12);
+            ctx.lineTo(6, 14);
+            ctx.lineTo(0, 12);
+            ctx.lineTo(-6, 14);
+            ctx.lineTo(-6, 12);
+            ctx.lineTo(-2, 9);
+            ctx.lineTo(-3, 2);
+            ctx.lineTo(-13, 4);
+            ctx.lineTo(-13, 1);
+            ctx.lineTo(-3, -4);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        /* =========================================================
+           5. FREQUENCIES & TOWER CLEARANCE
            ========================================================= */
         function initCommsPanel() {
             const inputs = document.querySelectorAll('[data-comm]');
@@ -1910,7 +2662,7 @@
         }
 
         /* =========================================================
-           SCRATCHPAD APPLE PENCIL (RETINA + PRESSURE + PALM REJECTION)
+           6. SCRATCHPAD APPLE PENCIL (RETINA + PRESSURE + PALM REJECTION)
            ========================================================= */
         function initPencilScratchpad() {
             if (!Array.isArray(appState.comms.pencilStrokes)) {
@@ -2042,7 +2794,6 @@
         }
 
         function onPencilPointerDown(e) {
-            // Palm Rejection: se Solo Pencil è attivo, ignora pointerType === 'touch' (dita/palmo)
             if (appState.comms.soloPencil !== false && e.pointerType === 'touch') {
                 return;
             }
@@ -2165,7 +2916,7 @@
         }
 
         /* =========================================================
-           STATO, TEMA E RENDERING HOME / DETTAGLIO FASI
+           7. STATO, TEMA E RENDERING HOME / DETTAGLIO FASI
            ========================================================= */
         function updateConnectionIndicator() {
             const label = document.getElementById('offline-status-text');
@@ -2211,6 +2962,7 @@
                 svg.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
             }
             redrawPencilCanvas();
+            renderGPSCanvas();
         }
 
         document.getElementById('theme-toggle').addEventListener('click', () => {
@@ -2222,18 +2974,27 @@
         function renderHome() {
             let totalItems = 0;
             let checkedItems = 0;
+            let completedPhases = 0;
 
             PHASES_DATA.forEach(p => {
+                let phaseDone = 0;
                 p.items.forEach(it => {
                     totalItems++;
-                    if (appState.checkedMap[it.id]) checkedItems++;
+                    if (appState.checkedMap[it.id]) {
+                        checkedItems++;
+                        phaseDone++;
+                    }
                 });
+                if (p.items.length > 0 && phaseDone === p.items.length) {
+                    completedPhases++;
+                }
             });
 
             const pct = totalItems > 0 ? Math.round((checkedItems / totalItems) * 100) : 0;
             document.getElementById('total-progress-text').textContent = `${pct}%`;
             document.getElementById('total-progress-bar').style.width = `${pct}%`;
             document.getElementById('total-checked-count').textContent = `${checkedItems}/${totalItems}`;
+            document.getElementById('completed-phases-count').textContent = `${completedPhases}/${PHASES_DATA.length}`;
 
             const container = document.getElementById('phases-list-container');
             container.innerHTML = '';
@@ -2257,7 +3018,7 @@
                         </div>
                         <div class="min-w-0">
                             <div class="truncate" style="font-weight: 800; font-size: 14px; ${isAllDone ? 'color: var(--ios-green);' : ''}">
-                                ${escapeHtml(phase.name)}
+                                ${idx + 1}. ${escapeHtml(phase.name)}
                             </div>
                         </div>
                     </div>
@@ -2418,6 +3179,10 @@
                 if (!q) {
                     resultsContainer.classList.add('hidden');
                     homeContent.classList.remove('hidden');
+                    requestAnimationFrame(() => {
+                        resizePencilCanvas(true);
+                        resizeGPSCanvas();
+                    });
                     return;
                 }
 
@@ -2466,7 +3231,10 @@
                 searchInput.value = '';
                 resultsContainer.classList.add('hidden');
                 homeContent.classList.remove('hidden');
-                requestAnimationFrame(() => resizePencilCanvas(true));
+                requestAnimationFrame(() => {
+                    resizePencilCanvas(true);
+                    resizeGPSCanvas();
+                });
             });
         }
 
