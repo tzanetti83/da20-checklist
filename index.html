@@ -534,6 +534,19 @@
             border-color: #7DD3FC;
         }
 
+        .map-attribution {
+            position: absolute;
+            top: 6px;
+            left: 8px;
+            z-index: 5;
+            font-size: 9px;
+            padding: 2px 6px;
+            border-radius: 5px;
+            background: rgba(15, 23, 42, 0.6);
+            color: #E2E8F0;
+            text-decoration: none;
+        }
+
         .map-overlay-bottom {
             position: absolute;
             left: 8px;
@@ -1352,6 +1365,7 @@
                             <!-- Viewport Mappa Cartografica + Radar Vettoriale Offline -->
                             <div class="gps-map-viewport" id="gps-map-viewport">
                                 <canvas id="gps-radar-canvas"></canvas>
+                                <a class="map-attribution" href="https://opentopomap.org/about" target="_blank" rel="noopener">© OpenStreetMap contributors, SRTM · © OpenTopoMap (CC-BY-SA)</a>
 
                                 <!-- Controlli Zoom / Stile Mappa / Centra -->
                                 <div class="map-overlay-controls">
@@ -1749,7 +1763,7 @@
                 }
             } catch (_) {}
 
-            const CACHE_NAME = 'da20-c1-offline-cache-v5';
+            const CACHE_NAME = 'da20-c1-offline-cache-v7';
             const selfHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 
             if ('caches' in window && location.protocol.startsWith('http')) {
@@ -1766,7 +1780,7 @@
                 const swCode = `
                     const CACHE_NAME = '${CACHE_NAME}';
                     self.addEventListener('install', e => self.skipWaiting());
-                    self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+                    self.addEventListener('activate', e => e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))).then(() => self.clients.claim())));
                     self.addEventListener('fetch', e => {
                         e.respondWith(
                             caches.match(e.request).then(cached => cached || fetch(e.request).then(res => {
@@ -2375,7 +2389,7 @@
             const wrappedX = ((x % maxTile) + maxTile) % maxTile;
             if (y < 0 || y >= maxTile) return null;
 
-            const themeTag = dark ? 'dark' : 'light';
+            const themeTag = 'otm';
             const key = `${themeTag}_${z}_${wrappedX}_${y}`;
             if (gpsState.tileCache.has(key)) {
                 return gpsState.tileCache.get(key);
@@ -2385,9 +2399,12 @@
 
             const img = new Image();
             img.crossOrigin = 'anonymous';
+            // Tile OpenTopoMap (gratuite, nessuna API key, funzionano anche
+            // aprendo il file in locale). Il tema scuro è ottenuto invertendo
+            // i colori in fase di disegno (vedi renderGPSCanvas).
+            if (z > 17) return null;
             const sub = ['a', 'b', 'c'][(wrappedX + y) % 3];
-            const stylePath = dark ? 'dark_all' : 'rastertiles/voyager';
-            img.src = `https://${sub}.basemaps.cartocdn.com/${stylePath}/${z}/${wrappedX}/${y}.png`;
+            img.src = `https://${sub}.tile.opentopomap.org/${z}/${wrappedX}/${y}.png`;
             img.onload = () => renderGPSCanvas();
             img.onerror = () => { gpsState.tileCache.set(key, null); };
             gpsState.tileCache.set(key, img);
@@ -2435,6 +2452,17 @@
                             const drawX = Math.round(tx * 256 - topLeftWorldX);
                             const drawY = Math.round(ty * 256 - topLeftWorldY);
                             ctx.drawImage(tileImg, drawX, drawY, 256, 256);
+                            if (isDark) {
+                                // Notte: inverte i colori della mappa e la scurisce
+                                ctx.save();
+                                ctx.globalCompositeOperation = 'difference';
+                                ctx.fillStyle = '#FFFFFF';
+                                ctx.fillRect(drawX, drawY, 256, 256);
+                                ctx.globalCompositeOperation = 'source-over';
+                                ctx.fillStyle = 'rgba(6, 19, 34, 0.35)';
+                                ctx.fillRect(drawX, drawY, 256, 256);
+                                ctx.restore();
+                            }
                             anyTileDrawn = true;
                         }
                     }
