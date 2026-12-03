@@ -1365,14 +1365,14 @@
                             <!-- Viewport Mappa Cartografica + Radar Vettoriale Offline -->
                             <div class="gps-map-viewport" id="gps-map-viewport">
                                 <canvas id="gps-radar-canvas"></canvas>
-                                <a class="map-attribution" href="https://opentopomap.org/about" target="_blank" rel="noopener">© OpenStreetMap contributors, SRTM · © OpenTopoMap (CC-BY-SA)</a>
+                                <a id="map-attribution-link" class="map-attribution" href="https://opentopomap.org/about" target="_blank" rel="noopener">© OpenStreetMap · © OpenTopoMap</a>
 
-                                <!-- Controlli Zoom / Stile Mappa / Centra -->
+                                <!-- Controlli Zoom / Stile Mappa (Topo / VFR OFM / Radar) / Centra -->
                                 <div class="map-overlay-controls">
                                     <button type="button" id="btn-map-center" onclick="recenterMap()" class="map-ctrl-btn active" title="Centra su aeromobile">◎</button>
                                     <button type="button" onclick="zoomMap(1)" class="map-ctrl-btn" title="Zoom In">+</button>
                                     <button type="button" onclick="zoomMap(-1)" class="map-ctrl-btn" title="Zoom Out">−</button>
-                                    <button type="button" id="btn-map-layer" onclick="toggleMapLayerMode()" class="map-ctrl-btn" title="Alterna Mappa / Radar">M</button>
+                                    <button type="button" id="btn-map-layer" onclick="toggleMapLayerMode()" class="map-ctrl-btn" title="Alterna Mappa Topo / VFR Italia OFM / Radar" style="width: auto; min-width: 28px; padding: 0 5px; font-size: 10px;">TOPO</button>
                                 </div>
 
                                 <!-- Coordinate + Pulisci Traccia -->
@@ -1763,7 +1763,7 @@
                 }
             } catch (_) {}
 
-            const CACHE_NAME = 'da20-c1-offline-cache-v7';
+            const CACHE_NAME = 'da20-c1-offline-cache-v9';
             const selfHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 
             if ('caches' in window && location.protocol.startsWith('http')) {
@@ -2080,7 +2080,8 @@
             hdg: 120,
             zoom: 13,
             centered: true,
-            useTiles: true,
+            mapMode: 'topo', // 'topo' | 'ofm' | 'radar'
+            ofmStatus: 'checking', // 'checking' | 'online' | 'offline-vector'
             panOffsetX: 0,
             panOffsetY: 0,
             track: [],
@@ -2313,11 +2314,27 @@
         }
 
         function toggleMapLayerMode() {
-            gpsState.useTiles = !gpsState.useTiles;
+            const order = ['topo', 'ofm', 'radar'];
+            const nextIdx = (order.indexOf(gpsState.mapMode) + 1) % order.length;
+            gpsState.mapMode = order[nextIdx];
+
             const btn = document.getElementById('btn-map-layer');
-            if (btn) btn.textContent = gpsState.useTiles ? 'M' : 'R';
+            const attr = document.getElementById('map-attribution-link');
+
+            if (gpsState.mapMode === 'topo') {
+                if (btn) { btn.textContent = 'TOPO'; btn.classList.remove('active'); }
+                if (attr) { attr.textContent = '© OpenStreetMap · © OpenTopoMap'; attr.href = 'https://opentopomap.org/about'; }
+                showToast('Cartina Topografica (OpenTopoMap)');
+            } else if (gpsState.mapMode === 'ofm') {
+                if (btn) { btn.textContent = 'VFR'; btn.classList.add('active'); }
+                if (attr) { attr.textContent = 'VFR Chart Italia (OFM + Offline AIP)'; attr.href = 'https://www.openflightmaps.org'; }
+                showToast('Cartina VFR Italia (Online + Offline AIP)');
+            } else {
+                if (btn) { btn.textContent = 'RDR'; btn.classList.remove('active'); }
+                if (attr) { attr.textContent = 'Radar Vettoriale Offline'; attr.href = '#'; }
+                showToast('Vista Radar Vettoriale Offline');
+            }
             renderGPSCanvas();
-            showToast(gpsState.useTiles ? 'Vista Mappa Cartografica' : 'Vista Radar Vettoriale');
         }
 
         function updateGPSStatusUI() {
@@ -2384,31 +2401,307 @@
             return { x, y };
         }
 
-        function getMapTile(z, x, y, dark) {
+        const TILE_CACHE_NAME = 'da20-c1-map-tiles-v1';
+
+        function buildTileUrl(z, wrappedX, y, sourceMode) {
+            if (sourceMode === 'ofm') {
+                if (z < 6 || z > 14) return null;
+                const fir = gpsState.lat >= 44.35 ? 'limm' : 'lirr';
+                return `https://snapshots.openflightmaps.org/live/latest/tiles/${fir}/noninteractive/epsg3857/merged/512/latest/${z}/${wrappedX}/${y}.png`;
+            } else {
+                if (z > 17) return null;
+                const sub = ['a', 'b', 'c'][(wrappedX + y) % 3];
+                return `https://${sub}.tile.opentopomap.org/${z}/${wrappedX}/${y}.png`;
+            }
+        }
+
+        function getMapTile(z, x, y, sourceMode) {
             const maxTile = Math.pow(2, z);
             const wrappedX = ((x % maxTile) + maxTile) % maxTile;
             if (y < 0 || y >= maxTile) return null;
 
-            const themeTag = 'otm';
-            const key = `${themeTag}_${z}_${wrappedX}_${y}`;
+            const key = `${sourceMode}_${z}_${wrappedX}_${y}`;
             if (gpsState.tileCache.has(key)) {
                 return gpsState.tileCache.get(key);
             }
 
-            if (!navigator.onLine) return null;
+            const url = buildTileUrl(z, wrappedX, y, sourceMode);
+            if (!url) return null;
 
             const img = new Image();
-            img.crossOrigin = 'anonymous';
-            // Tile OpenTopoMap (gratuite, nessuna API key, funzionano anche
-            // aprendo il file in locale). Il tema scuro è ottenuto invertendo
-            // i colori in fase di disegno (vedi renderGPSCanvas).
-            if (z > 17) return null;
-            const sub = ['a', 'b', 'c'][(wrappedX + y) % 3];
-            img.src = `https://${sub}.tile.opentopomap.org/${z}/${wrappedX}/${y}.png`;
-            img.onload = () => renderGPSCanvas();
-            img.onerror = () => { gpsState.tileCache.set(key, null); };
+
+            const loadFromNetwork = () => {
+                if (!navigator.onLine) {
+                    gpsState.tileCache.set(key, null);
+                    return;
+                }
+                img.onload = () => {
+                    if (sourceMode === 'ofm') gpsState.ofmStatus = 'online';
+                    renderGPSCanvas();
+                    if ('caches' in window && location.protocol.startsWith('http')) {
+                        fetch(url, { mode: 'no-cors' }).then(res => {
+                            if (res) caches.open(TILE_CACHE_NAME).then(c => c.put(url, res));
+                        }).catch(() => {});
+                    }
+                };
+                img.onerror = () => {
+                    if (sourceMode === 'ofm') gpsState.ofmStatus = 'offline-vector';
+                    gpsState.tileCache.set(key, null);
+                    renderGPSCanvas();
+                };
+                img.src = url;
+            };
+
+            if ('caches' in window) {
+                caches.open(TILE_CACHE_NAME).then(cache => cache.match(url)).then(cachedResp => {
+                    if (cachedResp) {
+                        return cachedResp.blob().then(blob => {
+                            const objUrl = URL.createObjectURL(blob);
+                            img.onload = () => {
+                                URL.revokeObjectURL(objUrl);
+                                if (sourceMode === 'ofm') gpsState.ofmStatus = 'online';
+                                renderGPSCanvas();
+                            };
+                            img.onerror = () => {
+                                URL.revokeObjectURL(objUrl);
+                                loadFromNetwork();
+                            };
+                            img.src = objUrl;
+                        });
+                    } else {
+                        loadFromNetwork();
+                    }
+                }).catch(() => loadFromNetwork());
+            } else {
+                loadFromNetwork();
+            }
+
             gpsState.tileCache.set(key, img);
             return img;
+        }
+
+        /* =========================================================
+           DATABASE VETTORIALE VFR ITALIA OFFLINE (AIP / OPENFLIGHTMAPS)
+           Garantisce visibilità immediata VFR anche senza connessione
+           ========================================================= */
+        const VFR_AIRFIELDS = [
+            { icao: 'LIPK', name: 'FORLI', lat: 44.1948, lon: 12.0701, rwy: '12/30', qfu: 118, len: 2560, twr: '118.700', elev: 97, atzNm: 5 },
+            { icao: 'LIPC', name: 'CERVIA MIL', lat: 44.2242, lon: 12.3072, rwy: '11/29', qfu: 112, len: 2990, twr: '122.100', elev: 20, atzNm: 5 },
+            { icao: 'LIDR', name: 'RAVENNA', lat: 44.3642, lon: 12.2236, rwy: '08/26', qfu: 83, len: 1200, twr: '122.600', elev: 13, atzNm: 3 },
+            { icao: 'LIPR', name: 'RIMINI', lat: 44.0203, lon: 12.6117, rwy: '13/31', qfu: 131, len: 2996, twr: '118.450', elev: 41, atzNm: 5 },
+            { icao: 'LIPE', name: 'BOLOGNA', lat: 44.5354, lon: 11.2887, rwy: '12/30', qfu: 119, len: 2800, twr: '120.100', elev: 123, atzNm: 5 },
+            { icao: 'LIPF', name: 'FERRARA', lat: 44.8150, lon: 11.6130, rwy: '09/27', qfu: 92, len: 800, twr: '122.500', elev: 30, atzNm: 2.5 },
+            { icao: 'LIPS', name: 'ISTRANA', lat: 45.6850, lon: 12.1000, rwy: '08/26', qfu: 80, len: 2990, twr: '122.100', elev: 138, atzNm: 5 },
+            { icao: 'LIPZ', name: 'VENEZIA', lat: 45.5053, lon: 12.3519, rwy: '04R/22L', qfu: 41, len: 3300, twr: '120.200', elev: 7, atzNm: 5 },
+            { icao: 'LIRQ', name: 'FIRENZE', lat: 43.8100, lon: 11.2051, rwy: '05/23', qfu: 48, len: 1750, twr: '118.300', elev: 142, atzNm: 4 },
+            { icao: 'LIRP', name: 'PISA', lat: 43.6839, lon: 10.3927, rwy: '04R/22L', qfu: 40, len: 2992, twr: '119.100', elev: 6, atzNm: 5 },
+            { icao: 'LIML', name: 'MILANO LINATE', lat: 45.4451, lon: 9.2767, rwy: '18/36', qfu: 176, len: 2442, twr: '118.100', elev: 353, atzNm: 5 },
+            { icao: 'LIRF', name: 'ROMA FIUMICINO', lat: 41.8003, lon: 12.2389, rwy: '16R/34L', qfu: 162, len: 3900, twr: '118.700', elev: 15, atzNm: 6 }
+        ];
+
+        const VFR_WAYPOINTS = [
+            { code: 'FKE1', name: 'BERTINORO', lat: 44.1483, lon: 12.1333, compulsory: true },
+            { code: 'FKN1', name: 'VILLAFRANCA', lat: 44.2480, lon: 12.0250, compulsory: true },
+            { code: 'FKW1', name: 'FAENZA', lat: 44.2850, lon: 11.8830, compulsory: true },
+            { code: 'FKS1', name: 'MELDOLA', lat: 44.1270, lon: 12.0600, compulsory: false },
+            { code: 'FKE2', name: 'CESENA', lat: 44.1390, lon: 12.2430, compulsory: true },
+            { code: 'RNE1', name: 'PUNTA MARINA', lat: 44.4420, lon: 12.2950, compulsory: true },
+            { code: 'RNS1', name: 'CLASSE', lat: 44.3800, lon: 12.2320, compulsory: false },
+            { code: 'RMN1', name: 'BELLARIA', lat: 44.1460, lon: 12.4680, compulsory: true },
+            { code: 'RMW1', name: 'SANTARCANGELO', lat: 44.0630, lon: 12.4460, compulsory: true },
+            { code: 'BOE1', name: 'IMOLA', lat: 44.3530, lon: 11.7140, compulsory: true },
+            { code: 'BOE2', name: 'CASTEL S. PIETRO', lat: 44.3980, lon: 11.5890, compulsory: true },
+            { code: 'BON1', name: 'BUDRIO', lat: 44.5370, lon: 11.5340, compulsory: false }
+        ];
+
+        const VFR_NAVAIDS = [
+            { id: 'FOR', type: 'NDB', freq: '423', lat: 44.1980, lon: 12.0660 },
+            { id: 'BOA', type: 'VOR/DME', freq: '117.10', lat: 44.5370, lon: 11.2900 },
+            { id: 'RMI', type: 'VOR/DME', freq: '116.20', lat: 44.0160, lon: 12.6160 },
+            { id: 'FER', type: 'VOR', freq: '114.20', lat: 44.8160, lon: 11.6160 }
+        ];
+
+        const VFR_COASTLINE = [
+            [45.50, 12.55], [45.22, 12.30], [44.95, 12.48], [44.67, 12.24],
+            [44.47, 12.28], [44.26, 12.35], [44.14, 12.47], [44.06, 12.58],
+            [43.96, 12.75], [43.84, 13.02], [43.62, 13.51]
+        ];
+
+        const VFR_CORRIDOR_A14 = [
+            [44.54, 11.28], [44.40, 11.58], [44.35, 11.71], [44.29, 11.88],
+            [44.22, 12.04], [44.14, 12.24], [44.07, 12.44], [44.01, 12.61], [43.96, 12.74]
+        ];
+
+        function drawOfflineVFRChart(ctx, w, h, topLeftWorldX, topLeftWorldY, zoom, isDark, pxPerNM) {
+            ctx.save();
+
+            // 1. Sfondo carta aeronautica ICAO / OFM
+            ctx.fillStyle = isDark ? '#081829' : '#F4F6EE';
+            ctx.fillRect(0, 0, w, h);
+
+            // 2. Mare Adriatico ad Est della linea di costa
+            ctx.fillStyle = isDark ? '#0B2742' : '#CDE8F6';
+            ctx.beginPath();
+            VFR_COASTLINE.forEach(([lat, lon], i) => {
+                const wp = latLonToWorldPx(lat, lon, zoom);
+                const sx = wp.x - topLeftWorldX;
+                const sy = wp.y - topLeftWorldY;
+                if (i === 0) ctx.moveTo(sx, sy);
+                else ctx.lineTo(sx, sy);
+            });
+            const lastCoast = VFR_COASTLINE[VFR_COASTLINE.length - 1];
+            const firstCoast = VFR_COASTLINE[0];
+            const wpLast = latLonToWorldPx(lastCoast[0], lastCoast[1], zoom);
+            const wpFirst = latLonToWorldPx(firstCoast[0], firstCoast[1], zoom);
+            ctx.lineTo(wpLast.x - topLeftWorldX + 2000, wpLast.y - topLeftWorldY + 1000);
+            ctx.lineTo(wpFirst.x - topLeftWorldX + 2000, wpFirst.y - topLeftWorldY - 1000);
+            ctx.closePath();
+            ctx.fill();
+
+            // Bordo linea di costa
+            ctx.strokeStyle = isDark ? '#38BDF8' : '#0284C7';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            VFR_COASTLINE.forEach(([lat, lon], i) => {
+                const wp = latLonToWorldPx(lat, lon, zoom);
+                const sx = wp.x - topLeftWorldX;
+                const sy = wp.y - topLeftWorldY;
+                if (i === 0) ctx.moveTo(sx, sy);
+                else ctx.lineTo(sx, sy);
+            });
+            ctx.stroke();
+
+            // 3. Riferimento visivo VFR Autostrada A14 / Via Emilia
+            ctx.strokeStyle = isDark ? 'rgba(250, 204, 21, 0.45)' : 'rgba(217, 119, 6, 0.55)';
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            VFR_CORRIDOR_A14.forEach(([lat, lon], i) => {
+                const wp = latLonToWorldPx(lat, lon, zoom);
+                const sx = wp.x - topLeftWorldX;
+                const sy = wp.y - topLeftWorldY;
+                if (i === 0) ctx.moveTo(sx, sy);
+                else ctx.lineTo(sx, sy);
+            });
+            ctx.stroke();
+
+            // 4. Reticolo geografico paralleli/meridiani ogni 10'
+            ctx.strokeStyle = isDark ? 'rgba(148, 163, 184, 0.16)' : 'rgba(100, 116, 139, 0.2)';
+            ctx.lineWidth = 0.8;
+            const stepDeg = 10 / 60;
+            for (let lat = 41.0; lat <= 46.5; lat += stepDeg) {
+                const y = latLonToWorldPx(lat, 12.0, zoom).y - topLeftWorldY;
+                if (y >= 0 && y <= h) {
+                    ctx.beginPath();
+                    ctx.moveTo(0, y);
+                    ctx.lineTo(w, y);
+                    ctx.stroke();
+                }
+            }
+            for (let lon = 8.5; lon <= 15.0; lon += stepDeg) {
+                const x = latLonToWorldPx(44.0, lon, zoom).x - topLeftWorldX;
+                if (x >= 0 && x <= w) {
+                    ctx.beginPath();
+                    ctx.moveTo(x, 0);
+                    ctx.lineTo(x, h);
+                    ctx.stroke();
+                }
+            }
+
+            // 5. Aeroporti, ATZ / CTR e Piste orientate
+            VFR_AIRFIELDS.forEach(af => {
+                const wp = latLonToWorldPx(af.lat, af.lon, zoom);
+                const sx = wp.x - topLeftWorldX;
+                const sy = wp.y - topLeftWorldY;
+                if (sx < -160 || sx > w + 160 || sy < -160 || sy > h + 160) return;
+
+                const atzPx = af.atzNm * pxPerNM;
+                if (atzPx > 10) {
+                    ctx.save();
+                    ctx.strokeStyle = isDark ? 'rgba(56, 189, 248, 0.7)' : 'rgba(3, 105, 161, 0.65)';
+                    ctx.fillStyle = isDark ? 'rgba(56, 189, 248, 0.08)' : 'rgba(2, 132, 199, 0.07)';
+                    ctx.lineWidth = 1.5;
+                    ctx.setLineDash([6, 4]);
+                    ctx.beginPath();
+                    ctx.arc(sx, sy, atzPx, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+                    ctx.restore();
+                }
+
+                const rwyPx = Math.max(12, Math.min(34, (af.len / 1852) * pxPerNM));
+                ctx.save();
+                ctx.translate(sx, sy);
+                ctx.rotate((af.qfu * Math.PI) / 180);
+                ctx.fillStyle = isDark ? '#F8FAFC' : '#1E293B';
+                ctx.fillRect(-2.2, -rwyPx / 2, 4.4, rwyPx);
+                ctx.restore();
+
+                ctx.fillStyle = isDark ? '#7DD3FC' : '#0369A1';
+                ctx.font = 'bold 10px "SF Mono", monospace';
+                ctx.textAlign = 'left';
+                ctx.fillText(`${af.icao} ${af.name}`, sx + 8, sy - 6);
+                ctx.font = 'bold 9px "SF Mono", monospace';
+                ctx.fillStyle = isDark ? '#BAE6FD' : '#0F172A';
+                ctx.fillText(`TWR ${af.twr} • ${af.elev}ft`, sx + 8, sy + 5);
+            });
+
+            // 6. Radioassistenze VOR / NDB
+            VFR_NAVAIDS.forEach(nav => {
+                const wp = latLonToWorldPx(nav.lat, nav.lon, zoom);
+                const sx = wp.x - topLeftWorldX;
+                const sy = wp.y - topLeftWorldY;
+                if (sx < -60 || sx > w + 60 || sy < -60 || sy > h + 60) return;
+
+                ctx.save();
+                ctx.strokeStyle = isDark ? '#38BDF8' : '#0284C7';
+                ctx.lineWidth = 1.4;
+                ctx.beginPath();
+                for (let k = 0; k < 6; k++) {
+                    const ang = (k * Math.PI) / 3;
+                    const px = sx + Math.cos(ang) * 7;
+                    const py = sy + Math.sin(ang) * 7;
+                    if (k === 0) ctx.moveTo(px, py);
+                    else ctx.lineTo(px, py);
+                }
+                ctx.closePath();
+                ctx.stroke();
+
+                ctx.fillStyle = isDark ? '#38BDF8' : '#0284C7';
+                ctx.beginPath();
+                ctx.arc(sx, sy, 1.8, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.font = 'bold 9px "SF Mono", monospace';
+                ctx.fillText(`${nav.id} ${nav.freq}`, sx + 10, sy + 3);
+                ctx.restore();
+            });
+
+            // 7. Punti di riporto VFR
+            VFR_WAYPOINTS.forEach(wpItem => {
+                const wp = latLonToWorldPx(wpItem.lat, wpItem.lon, zoom);
+                const sx = wp.x - topLeftWorldX;
+                const sy = wp.y - topLeftWorldY;
+                if (sx < -80 || sx > w + 80 || sy < -80 || sy > h + 80) return;
+
+                ctx.save();
+                ctx.strokeStyle = isDark ? '#F472B6' : '#BE185D';
+                ctx.fillStyle = isDark ? '#F472B6' : '#BE185D';
+                ctx.lineWidth = 1.5;
+
+                ctx.beginPath();
+                ctx.moveTo(sx, sy - 6);
+                ctx.lineTo(sx + 5.5, sy + 4.5);
+                ctx.lineTo(sx - 5.5, sy + 4.5);
+                ctx.closePath();
+                if (wpItem.compulsory) ctx.fill();
+                else ctx.stroke();
+
+                ctx.font = 'bold 8.5px "SF Mono", monospace';
+                ctx.fillText(`${wpItem.code} (${wpItem.name})`, sx + 8, sy + 3);
+                ctx.restore();
+            });
+
+            ctx.restore();
         }
 
         function renderGPSCanvas() {
@@ -2438,8 +2731,17 @@
 
             let anyTileDrawn = false;
 
-            // 1. Disegno Tile Cartografici (se online e abilitati)
-            if (gpsState.useTiles && navigator.onLine) {
+            const metersPerPx = (156543.03392 * Math.cos((gpsState.lat * Math.PI) / 180)) / Math.pow(2, gpsState.zoom);
+            const pxPerNM = 1852 / metersPerPx;
+
+            // 0. Se modalità VFR selezionata, disegna subito la base VFR Italia vettoriale offline
+            if (gpsState.mapMode === 'ofm') {
+                drawOfflineVFRChart(ctx, w, h, topLeftWorldX, topLeftWorldY, gpsState.zoom, isDark, pxPerNM);
+                anyTileDrawn = true;
+            }
+
+            // 1. Disegno Tile Cartografici (Topo o overlay tile OpenFlightMaps se online/in cache)
+            if (gpsState.mapMode !== 'radar') {
                 const startTileX = Math.floor(topLeftWorldX / 256);
                 const endTileX = Math.floor((topLeftWorldX + w) / 256);
                 const startTileY = Math.floor(topLeftWorldY / 256);
@@ -2447,13 +2749,12 @@
 
                 for (let tx = startTileX; tx <= endTileX; tx++) {
                     for (let ty = startTileY; ty <= endTileY; ty++) {
-                        const tileImg = getMapTile(gpsState.zoom, tx, ty, isDark);
+                        const tileImg = getMapTile(gpsState.zoom, tx, ty, gpsState.mapMode);
                         if (tileImg && tileImg.complete && tileImg.naturalWidth > 0) {
                             const drawX = Math.round(tx * 256 - topLeftWorldX);
                             const drawY = Math.round(ty * 256 - topLeftWorldY);
                             ctx.drawImage(tileImg, drawX, drawY, 256, 256);
                             if (isDark) {
-                                // Notte: inverte i colori della mappa e la scurisce
                                 ctx.save();
                                 ctx.globalCompositeOperation = 'difference';
                                 ctx.fillStyle = '#FFFFFF';
@@ -2473,8 +2774,6 @@
             const acY = h / 2 + offsetY;
 
             // 2. Griglia Radar Vettoriale Offline + Rosa dei Venti + Anelli Distanza NM
-            const metersPerPx = (156543.03392 * Math.cos((gpsState.lat * Math.PI) / 180)) / Math.pow(2, gpsState.zoom);
-            const pxPerNM = 1852 / metersPerPx;
             const ringStepNM = gpsState.zoom >= 14 ? 1 : (gpsState.zoom >= 12 ? 2 : 5);
 
             ctx.save();
