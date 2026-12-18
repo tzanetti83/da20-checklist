@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>DA20-C1 Normal Procedure Guide (Professione Volare)</title>
+    <title>DA20-C1 Normal & Emergency Procedure Guide (Professione Volare)</title>
 
     <!-- Meta Tag Apple iOS/iPadOS PWA Standalone Fullscreen -->
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -19,7 +19,7 @@
 
     <style>
         /* =========================================================
-           SISTEMA DESIGN NATIVO iOS/iPadOS 100% OFFLINE
+           SISTEMA DESIGN NATIVO iOS/iPadOS 100% OFFLINE (ZERO CDN)
            ========================================================= */
         :root {
             --bg-main: #F2F2F7;
@@ -171,6 +171,7 @@
             gap: 10px;
             margin-bottom: 12px;
             width: 100%;
+            flex-wrap: wrap;
         }
 
         .brand-row {
@@ -231,9 +232,24 @@
             flex-shrink: 0;
         }
 
-        .btn-reset-all {
+        .btn-emergency {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #FF3B30 0%, #DC2626 100%);
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            box-shadow: 0 4px 12px rgba(255, 59, 48, 0.32);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+            flex-shrink: 0;
+        }
+        .btn-emergency:active { transform: scale(0.97); }
             gap: 5px;
             padding: 8px 12px;
             border-radius: 999px;
@@ -273,7 +289,7 @@
             display: flex;
         }
 
-        #global-search {
+        #global-search, #emergency-search {
             width: 100%;
             background-color: var(--bg-input);
             border: none;
@@ -283,13 +299,10 @@
             outline: none;
         }
 
-        #global-search:focus {
+        #global-search:focus, #emergency-search:focus {
             box-shadow: 0 0 0 2px var(--ios-blue);
         }
 
-        /* =========================================================
-           GRIGLIA SUPERIORE A DUE COLONNE
-           ========================================================= */
         .top-cockpit-grid {
             display: grid;
             grid-template-columns: 1fr;
@@ -308,17 +321,17 @@
         .left-stacked-col {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 8px;
             min-width: 0;
         }
 
         .flight-card {
             background: linear-gradient(135deg, #0A2540 0%, #0284C7 100%);
             color: #FFFFFF;
-            padding: 11px 12px;
-            border-radius: 16px;
+            padding: 9px 11px;
+            border-radius: 14px;
             flex: 1;
-            min-height: 106px;
+            min-height: 84px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -328,10 +341,10 @@
 
         .speeds-card {
             background-color: var(--bg-card);
-            padding: 11px 12px;
-            border-radius: 16px;
+            padding: 9px 11px;
+            border-radius: 14px;
             flex: 1;
-            min-height: 98px;
+            min-height: 80px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -385,9 +398,6 @@
             transition: width 0.25s ease;
         }
 
-        /* =========================================================
-           PANNELLO DESTRO: LIVE GPS MAP & TELEMETRY
-           ========================================================= */
         .gps-panel-card {
             background-color: var(--bg-card);
             border-radius: 16px;
@@ -399,7 +409,7 @@
             justify-content: space-between;
             gap: 8px;
             min-width: 0;
-            min-height: 255px;
+            min-height: 245px;
         }
 
         .gps-top-bar {
@@ -446,7 +456,6 @@
         .gps-btn-row {
             display: flex;
             align-items: center;
-            flex-wrap: wrap;
             gap: 5px;
         }
 
@@ -480,40 +489,11 @@
             color: var(--ios-orange);
         }
 
-        .btn-vfr-pdf {
-            font-family: var(--font-mono);
-            font-size: 10.5px;
-            font-weight: 800;
-            padding: 5px 8px;
-            border-radius: 8px;
-            background: rgba(2, 132, 199, 0.14);
-            color: var(--ios-sky);
-            border: 1px solid rgba(2, 132, 199, 0.35);
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        html.dark .btn-vfr-pdf {
-            color: var(--ios-teal);
-            border-color: rgba(90, 200, 250, 0.35);
-        }
-
-        .btn-vfr-pdf.loaded {
-            background: rgba(52, 199, 89, 0.16);
-            color: #15803D;
-            border-color: rgba(52, 199, 89, 0.45);
-        }
-
-        html.dark .btn-vfr-pdf.loaded {
-            color: var(--ios-green);
-        }
-
         .gps-map-viewport {
             position: relative;
             width: 100%;
             flex: 1;
-            min-height: 170px;
+            min-height: 155px;
             border-radius: 13px;
             overflow: hidden;
             background: #07192C;
@@ -538,10 +518,10 @@
         }
 
         .map-ctrl-btn {
-            width: 30px;
+            width: 28px;
             height: 28px;
             border-radius: 8px;
-            background: rgba(15, 23, 42, 0.82);
+            background: rgba(15, 23, 42, 0.78);
             backdrop-filter: blur(6px);
             -webkit-backdrop-filter: blur(6px);
             color: #FFFFFF;
@@ -551,7 +531,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            border: 1px solid rgba(255, 255, 255, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.18);
         }
 
         .map-ctrl-btn.active {
@@ -562,45 +542,14 @@
         .map-attribution {
             position: absolute;
             top: 6px;
-            left: 38px;
+            left: 8px;
             z-index: 5;
-            font-family: var(--font-mono);
             font-size: 9px;
-            font-weight: 700;
-            padding: 3px 7px;
-            border-radius: 6px;
-            background: rgba(15, 23, 42, 0.72);
+            padding: 2px 6px;
+            border-radius: 5px;
+            background: rgba(15, 23, 42, 0.6);
             color: #E2E8F0;
             text-decoration: none;
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
-        }
-
-        .map-sheet-badges {
-            position: absolute;
-            top: 28px;
-            left: 38px;
-            z-index: 5;
-            display: flex;
-            gap: 4px;
-            pointer-events: none;
-        }
-
-        .sheet-chip {
-            font-family: var(--font-mono);
-            font-size: 8.5px;
-            font-weight: 800;
-            padding: 2px 5px;
-            border-radius: 4px;
-            background: rgba(15, 23, 42, 0.65);
-            color: #94A3B8;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-        }
-
-        .sheet-chip.ready {
-            background: rgba(52, 199, 89, 0.85);
-            color: #FFFFFF;
-            border-color: rgba(255, 255, 255, 0.4);
         }
 
         .map-overlay-bottom {
@@ -622,7 +571,7 @@
             font-weight: 700;
             padding: 3px 8px;
             border-radius: 6px;
-            background: rgba(15, 23, 42, 0.8);
+            background: rgba(15, 23, 42, 0.78);
             color: #E2E8F0;
             backdrop-filter: blur(6px);
             -webkit-backdrop-filter: blur(6px);
@@ -639,7 +588,6 @@
             color: #FFFFFF;
         }
 
-        /* Telemetria Aeronautica 3 box */
         .telemetry-strip {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -671,9 +619,6 @@
             white-space: nowrap;
         }
 
-        /* =========================================================
-           PANNELLO FREQUENCIES & TOWER CLEARANCE + APPLE PENCIL
-           ========================================================= */
         .comms-card {
             background-color: var(--bg-card);
             border-radius: 18px;
@@ -853,7 +798,6 @@
             color: var(--ios-red);
         }
 
-        /* Scratchpad Apple Pencil */
         .pencil-box {
             background-color: var(--bg-input);
             border-radius: 13px;
@@ -958,7 +902,6 @@
             text-align: right;
         }
 
-        /* Lista Sezioni Card Grouped iOS */
         .section-header-row {
             display: flex;
             justify-content: space-between;
@@ -1226,7 +1169,7 @@
         }
 
         /* =========================================================
-           VISTA 3: SPEEDS VIEW
+           VISTA 3: SPEEDS VIEW & VISTA 4: EMERGENCY VIEW
            ========================================================= */
         .speeds-table {
             width: 100%;
@@ -1244,7 +1187,66 @@
             border-bottom: none;
         }
 
-        /* Modale Conferma Reset Volo */
+        .emergency-reminder-card {
+            background-color: rgba(255, 59, 48, 0.08);
+            border: 1.5px solid rgba(255, 59, 48, 0.35);
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 14px;
+        }
+
+        .emergency-card {
+            background-color: var(--bg-card);
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 12px;
+            border-left: 4px solid var(--ios-red);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .emergency-card-title {
+            font-weight: 800;
+            font-size: 15px;
+            color: var(--ios-red);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .emergency-subtitle {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin: 10px 0 4px 0;
+        }
+
+        .emergency-step {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 6px 0;
+            border-bottom: 1px solid var(--border-subtle);
+            font-size: 13.5px;
+            font-weight: 600;
+        }
+        .emergency-step:last-child { border-bottom: none; }
+
+        .emergency-note {
+            margin-top: 6px;
+            padding: 8px 10px;
+            border-radius: 10px;
+            background: var(--bg-input);
+            font-size: 12px;
+            line-height: 1.4;
+            color: var(--text-secondary);
+        }
+
         .modal-backdrop {
             position: fixed;
             inset: 0;
@@ -1331,7 +1333,6 @@
                         </div>
                     </div>
 
-                    <!-- Barra di ricerca rapida voci -->
                     <div class="search-wrapper">
                         <span class="search-icon">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -1340,7 +1341,6 @@
                     </div>
                 </header>
 
-                <!-- Risultati Ricerca -->
                 <div id="search-results-container" class="hidden flex-col flex-1">
                     <div class="section-header-row" style="margin-bottom: 10px;">
                         <h2 style="font-size: 16px; font-weight: 800;">Risultati ricerca</h2>
@@ -1349,63 +1349,62 @@
                     <div id="search-results-list" class="grouped-card"></div>
                 </div>
 
-                <!-- Contenuto Principale Home -->
                 <div id="home-content" class="flex-col flex-1 w-full">
 
-                    <!-- GRIGLIA SUPERIORE A DUE COLONNE -->
                     <div class="top-cockpit-grid">
-                        <!-- Colonna Sinistra: Stato Volo + Speeds & Stall -->
                         <div class="left-stacked-col">
-                            <!-- Card 1: Stato Volo -->
+                            <button type="button" onclick="openEmergencyView()" class="btn-emergency" title="Apri Procedure d'Emergenza">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                                <span>EMERGENCY</span>
+                            </button>
+
                             <div class="flight-card">
                                 <div class="flex justify-between items-start" style="gap: 6px;">
                                     <div class="flex items-center min-w-0" style="gap: 6px;">
-                                        <div class="card-icon-circle" style="background: rgba(255,255,255,0.2);">
-                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+                                        <div class="card-icon-circle" style="width: 24px; height: 24px; background: rgba(255,255,255,0.2);">
+                                            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
                                         </div>
                                         <div class="min-w-0">
-                                            <div class="truncate" style="font-size: 12px; font-weight: 800; line-height: 1.15;">Stato Volo</div>
-                                            <div class="truncate" style="font-family: var(--font-mono); font-size: 10px; opacity: 0.9;">Fasi: <span id="completed-phases-count">0/15</span></div>
+                                            <div class="truncate" style="font-size: 11.5px; font-weight: 800; line-height: 1.15;">Stato Volo</div>
+                                            <div class="truncate" style="font-family: var(--font-mono); font-size: 9.5px; opacity: 0.9;">Fasi: <span id="completed-phases-count">0/15</span></div>
                                         </div>
                                     </div>
-                                    <span id="total-progress-text" class="shrink-0" style="font-family: var(--font-mono); font-size: 18px; font-weight: 800; line-height: 1;">0%</span>
+                                    <span id="total-progress-text" class="shrink-0" style="font-family: var(--font-mono); font-size: 16px; font-weight: 800; line-height: 1;">0%</span>
                                 </div>
                                 <div>
-                                    <div class="progress-track">
+                                    <div class="progress-track" style="height: 5px; margin: 5px 0 4px 0;">
                                         <div id="total-progress-bar" class="progress-fill-green" style="width: 0%;"></div>
                                     </div>
-                                    <div class="flex justify-between" style="font-size: 10px; font-weight: 600; opacity: 0.94; gap: 4px;">
+                                    <div class="flex justify-between" style="font-size: 9.5px; font-weight: 600; opacity: 0.94; gap: 4px;">
                                         <span class="truncate">Voci</span>
                                         <span id="total-checked-count" class="shrink-0" style="font-family: var(--font-mono);">0/110</span>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- Card 2: Speeds & Stall -->
                             <div onclick="showView('speeds-view')" class="speeds-card" role="button" tabindex="0">
                                 <div class="flex justify-between items-center" style="gap: 4px;">
-                                    <div class="card-icon-circle bg-sec-sky" style="color: #fff;">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+                                    <div class="card-icon-circle bg-sec-sky" style="width: 24px; height: 24px; color: #fff;">
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
                                     </div>
                                     <span class="aircraft-badge">KIAS • STALL</span>
                                 </div>
                                 <div>
-                                    <div class="flex items-center justify-between" style="margin-bottom: 2px; gap: 4px;">
-                                        <span class="truncate" style="font-weight: 800; font-size: 13.5px;">Speeds & Stall</span>
-                                        <svg class="shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                                    <div class="flex items-center justify-between" style="margin-bottom: 1px; gap: 4px;">
+                                        <span class="truncate" style="font-weight: 800; font-size: 13px;">Speeds & Stall</span>
+                                        <svg class="shrink-0" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
                                     </div>
-                                    <div class="truncate" style="font-family: var(--font-mono); font-size: 9.5px; color: var(--text-secondary); font-weight: 700;">
+                                    <div class="truncate" style="font-family: var(--font-mono); font-size: 9px; color: var(--text-secondary); font-weight: 700;">
                                         VR 50 • VY 75/68 • VNE 164
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Colonna Destra: LIVE GPS MAPS + Fogli VFR LI-1 / LI-2 / LI-3 -->
                         <section class="gps-panel-card" aria-label="Live GPS Map and Telemetry">
                             <div class="gps-top-bar">
                                 <div class="flex items-center" style="gap: 6px;">
-                                    <span style="font-weight: 800; font-size: 13px;">Live GPS Maps</span>
+                                    <span style="font-weight: 800; font-size: 13px;">Live GPS Map</span>
                                     <span id="gps-status-pill" class="gps-status-pill">
                                         <span class="gps-dot"></span>
                                         <span id="gps-status-text">STANDBY</span>
@@ -1413,44 +1412,28 @@
                                 </div>
 
                                 <div class="gps-btn-row">
-                                    <input type="file" id="vfr-pdf-input" accept="application/pdf,.pdf" multiple class="hidden">
-                                    <button type="button" id="btn-vfr-pdf" onclick="triggerVfrPdfImport()" class="btn-vfr-pdf" title="Importa li-1, li-2, li-3 PDF senza sovrapposizioni">
-                                        <span>PDF VFR</span>
-                                        <span id="vfr-pdf-count">0/3</span>
-                                    </button>
                                     <button type="button" id="btn-gps-toggle" onclick="toggleRealGPS()" class="btn-gps-action">Avvia GPS</button>
                                     <button type="button" id="btn-gps-sim" onclick="toggleSimulatedGPS()" class="btn-gps-sim">Demo</button>
                                 </div>
                             </div>
 
-                            <!-- Viewport Mappa Cartografica + Mosaico VFR LI-1/LI-2/LI-3 -->
                             <div class="gps-map-viewport" id="gps-map-viewport">
                                 <canvas id="gps-radar-canvas"></canvas>
-                                <a id="map-attribution-link" class="map-attribution" href="https://www.openflightmaps.org" target="_blank" rel="noopener">VFR Italia (LI-1 • LI-2 • LI-3)</a>
+                                <a class="map-attribution" href="https://opentopomap.org/about" target="_blank" rel="noopener">© OpenStreetMap contributors, SRTM · © OpenTopoMap (CC-BY-SA)</a>
 
-                                <!-- Indicatori stato fogli ritagliati senza sovrapposizione -->
-                                <div class="map-sheet-badges" id="map-sheet-badges">
-                                    <span id="badge-li1" class="sheet-chip">LI-1</span>
-                                    <span id="badge-li2" class="sheet-chip">LI-2</span>
-                                    <span id="badge-li3" class="sheet-chip">LI-3</span>
-                                </div>
-
-                                <!-- Controlli Zoom / Layer (OFM PDF / TOPO / RDR) / Centra -->
                                 <div class="map-overlay-controls">
                                     <button type="button" id="btn-map-center" onclick="recenterMap()" class="map-ctrl-btn active" title="Centra su aeromobile">◎</button>
                                     <button type="button" onclick="zoomMap(1)" class="map-ctrl-btn" title="Zoom In">+</button>
                                     <button type="button" onclick="zoomMap(-1)" class="map-ctrl-btn" title="Zoom Out">−</button>
-                                    <button type="button" id="btn-map-layer" onclick="toggleMapLayerMode()" class="map-ctrl-btn active" title="Alterna VFR PDF / Topo / Radar" style="width: auto; min-width: 34px; padding: 0 5px; font-size: 9.5px;">VFR</button>
+                                    <button type="button" id="btn-map-layer" onclick="toggleMapLayerMode()" class="map-ctrl-btn" title="Alterna Mappa / Radar">M</button>
                                 </div>
 
-                                <!-- Coordinate + Pulisci Traccia -->
                                 <div class="map-overlay-bottom">
                                     <span id="gps-coords-display" class="map-coord-badge">44° 11.7' N  012° 04.2' E</span>
                                     <button type="button" onclick="clearGPSTrack()" class="btn-clear-track">Pulisci Traccia</button>
                                 </div>
                             </div>
 
-                            <!-- Telemetria Aeronautica -->
                             <div class="telemetry-strip">
                                 <div class="telem-cell">
                                     <span class="telem-label">GS (KT)</span>
@@ -1468,7 +1451,6 @@
                         </section>
                     </div>
 
-                    <!-- PANNELLO FULL-WIDTH: FREQUENCIES & TOWER CLEARANCE + APPLE PENCIL -->
                     <section class="comms-card" aria-label="Frequencies and Tower Clearance">
                         <div class="comms-header">
                             <div onclick="toggleCommsPanel()" class="flex items-center flex-1 min-w-0" style="gap: 9px; cursor: pointer;">
@@ -1493,7 +1475,6 @@
                         </div>
 
                         <div id="comms-body" class="comms-body">
-                            <!-- Frequenze COM -->
                             <div class="comms-grid-5">
                                 <div class="cockpit-field">
                                     <label for="comm-atis" class="cockpit-label">ATIS</label>
@@ -1517,7 +1498,6 @@
                                 </div>
                             </div>
 
-                            <!-- Parametri ATC -->
                             <div class="comms-grid-4">
                                 <div class="cockpit-field">
                                     <label for="comm-qnh" class="cockpit-label">QNH (hPa)</label>
@@ -1537,7 +1517,6 @@
                                 </div>
                             </div>
 
-                            <!-- Chip Rapidi Clearance -->
                             <div class="clearance-chips">
                                 <button type="button" onclick="appendClearanceChip('CLR T/O')" class="clr-chip">+ CLR T/O</button>
                                 <button type="button" onclick="appendClearanceChip('LINE UP & WAIT')" class="clr-chip">+ LINE UP & WAIT</button>
@@ -1548,7 +1527,6 @@
                                 <button type="button" onclick="appendClearanceChip('RIGHT TFC')" class="clr-chip">+ RIGHT TFC</button>
                             </div>
 
-                            <!-- Campo Note Testuale -->
                             <div class="cockpit-field">
                                 <div class="flex justify-between items-center" style="margin-bottom: 3px;">
                                     <label for="comm-clearance" class="cockpit-label" style="margin-bottom: 0;">TOWER / ATC CLEARANCE</label>
@@ -1557,7 +1535,6 @@
                                 <textarea id="comm-clearance" data-comm="clearance" rows="2" placeholder="Es. Taxi HP A RWY 12, Wind 130/08kt..." class="cockpit-textarea"></textarea>
                             </div>
 
-                            <!-- Scratchpad Apple Pencil Retina -->
                             <div class="pencil-box" aria-label="Apple Pencil Scratchpad">
                                 <div class="pencil-toolbar">
                                     <div class="pencil-tool-group">
@@ -1586,7 +1563,6 @@
                         </div>
                     </section>
 
-                    <!-- Lista delle 15 Fasi di Volo -->
                     <div class="section-header-row">
                         <h2 style="font-size: 17px; font-weight: 800;">Fasi di Volo (15)</h2>
                         <span style="font-size: 12px; color: var(--text-secondary); font-weight: 500;">Tocca una fase</span>
@@ -1636,7 +1612,6 @@
             <div class="detail-body">
                 <div id="tasks-container"></div>
 
-                <!-- Banner Verde Completamento Fase -->
                 <div id="phase-completed-banner" class="completed-banner hidden">
                     <div class="flex items-center justify-center" style="gap: 6px; margin-bottom: 4px;">
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-1.2 14.2-3.8-3.8 1.4-1.4 2.4 2.4 5.2-5.2 1.4 1.4z"/></svg>
@@ -1755,6 +1730,66 @@
         </section>
 
         <!-- ========================================================= -->
+        <!-- VISTA 4: EMERGENCY-VIEW (PROCEDURE D'EMERGENZA)           -->
+        <!-- ========================================================= -->
+        <section id="emergency-view" class="app-view" aria-label="Emergency Procedures">
+            <header class="subview-header" style="border-bottom-color: rgba(255, 59, 48, 0.35);">
+                <div class="view-inner" style="flex: none;">
+                    <div class="flex items-center justify-between">
+                        <button type="button" onclick="showView('home-view')" class="flex items-center" style="color: var(--ios-blue); font-weight: 700; font-size: 16px; gap: 4px;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                            <span>Home</span>
+                        </button>
+                        <span class="aircraft-badge" style="background: rgba(255, 59, 48, 0.16); color: var(--ios-red);">EMERGENCY • CH. 3</span>
+                    </div>
+                    <h2 style="font-size: 22px; font-weight: 800; color: var(--ios-red); margin-top: 6px;">Emergency Procedures</h2>
+                    <div class="search-wrapper" style="margin-top: 10px;">
+                        <span class="search-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                        </span>
+                        <input type="text" id="emergency-search" placeholder="Cerca emergenza (es. Fire, Spin, Glide, 60 KIAS)..." oninput="renderEmergencyView(this.value)">
+                    </div>
+                </div>
+            </header>
+
+            <div class="detail-body" style="padding-bottom: calc(36px + var(--safe-bottom));">
+                <div class="emergency-reminder-card">
+                    <div style="font-family: var(--font-mono); font-size: 11px; font-weight: 800; color: var(--ios-red); margin-bottom: 6px;">
+                        CRITICAL REMINDERS • AFM REV. 29 (JUNE 30, 2021) + SUPP. 1 (EPU)
+                    </div>
+                    <div style="font-size: 12.5px; line-height: 1.45;">
+                        <strong>Priority:</strong> Maintain aircraft control and set proper flap configuration before deep troubleshooting.<br>
+                        <strong>Starter / Prop:</strong> NEVER engage starter while propeller is windmilling or moving.<br>
+                        <strong>Ignition:</strong> Magnetos remain live while propeller turns and switch is not OFF.
+                    </div>
+                </div>
+
+                <h3 style="font-size: 12px; font-weight: 800; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 8px; padding-left: 4px;">3.2 Emergency Airspeeds (KIAS)</h3>
+                <div class="grouped-card" style="margin-bottom: 16px;">
+                    <table class="speeds-table">
+                        <thead>
+                            <tr style="background: rgba(255, 59, 48, 0.12); color: var(--ios-red); font-size: 12px;">
+                                <th style="text-align: left;">CONDITION / CONFIGURATION</th>
+                                <th style="text-align: right;">KIAS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Engine failure after takeoff (Flaps T/O)</td><td style="text-align: right; font-weight: 800; color: var(--ios-red);">60</td></tr>
+                            <tr><td>Maneuvering speed (VA)</td><td style="text-align: right; font-weight: 800;">106</td></tr>
+                            <tr><td>Best glide at 1,764 lbs / 800 kg (Flaps CRUISE, 11:1)</td><td style="text-align: right; font-weight: 800;">73</td></tr>
+                            <tr><td>Precautionary landing with engine power (Flaps LDG)</td><td style="text-align: right; font-weight: 800;">55</td></tr>
+                            <tr><td>Emergency landing, engine off (Flaps T/O)</td><td style="text-align: right; font-weight: 800;">60</td></tr>
+                            <tr><td>Emergency landing, engine off (Flaps LDG)</td><td style="text-align: right; font-weight: 800;">55</td></tr>
+                            <tr><td>Emergency landing, engine off (Flaps CRUISE)</td><td style="text-align: right; font-weight: 800;">64</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="emergency-list-container"></div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
         <!-- MODALE CONFERMA RESET VOLO                                -->
         <!-- ========================================================= -->
         <div id="confirm-modal" class="modal-backdrop">
@@ -1776,9 +1811,6 @@
 
         <div id="toast">Salvato</div>
     </div>
-
-    <!-- Motore PDF.js per rasterizzare ad alta risoluzione i 3 PDF Open Flightmaps allegati -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
     <script>
         /* =========================================================
@@ -1834,7 +1866,7 @@
                 }
             } catch (_) {}
 
-            const CACHE_NAME = 'da20-c1-offline-cache-v10';
+            const CACHE_NAME = 'da20-c1-offline-cache-v8';
             const selfHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 
             if ('caches' in window && location.protocol.startsWith('http')) {
@@ -1871,192 +1903,7 @@
         })();
 
         /* =========================================================
-           2. CALIBRAZIONE GEOREFERENZIATA E NON-SOVRAPPOSTA FOGLI VFR
-              Open Flightmaps Italia 1:500.000 (LI-1, LI-2, LI-3)
-           ========================================================= */
-        /*
-         * Parametri estratti dai crocicchi geografici e dai bordi dei 3 PDF:
-         * - fullGeoBounds: copertura geografica dell'intero foglio PDF (inclusa fascia sovrapposta)
-         * - clipGeoBounds: taglio netto lungo i meridiani 009°30'E e 011°30'E per eliminare
-         *                  qualsiasi sovrapposizione di legende, frequenze e margini.
-         */
-        const VFR_PDF_SHEETS = {
-            li1: {
-                id: 'li1',
-                label: 'LI-1',
-                title: 'Val d’Aosta • Piemonte • Liguria',
-                fullGeoBounds: { north: 46.50, south: 43.35, west: 6.45, east: 9.75 },
-                clipGeoBounds: { north: 46.50, south: 43.35, west: 6.50, east: 9.50 },
-                image: null,
-                loaded: false
-            },
-            li2: {
-                id: 'li2',
-                label: 'LI-2',
-                title: 'Lombardia • Veneto • Emilia',
-                fullGeoBounds: { north: 46.50, south: 43.35, west: 9.25, east: 12.15 },
-                clipGeoBounds: { north: 46.50, south: 43.35, west: 9.50, east: 11.50 },
-                image: null,
-                loaded: false
-            },
-            li3: {
-                id: 'li3',
-                label: 'LI-3',
-                title: 'Friuli V.G. • Veneto • Romagna',
-                fullGeoBounds: { north: 46.50, south: 43.35, west: 11.15, east: 14.15 },
-                clipGeoBounds: { north: 46.50, south: 43.35, west: 11.50, east: 14.00 },
-                image: null,
-                loaded: false
-            }
-        };
-
-        const VFR_IDB_NAME = 'da20_c1_vfr_charts_db';
-        const VFR_IDB_STORE = 'sheets';
-
-        function openVfrDB() {
-            return new Promise((resolve, reject) => {
-                if (!('indexedDB' in window)) return reject(new Error('No IndexedDB'));
-                const req = indexedDB.open(VFR_IDB_NAME, 1);
-                req.onupgradeneeded = () => {
-                    const db = req.result;
-                    if (!db.objectStoreNames.contains(VFR_IDB_STORE)) {
-                        db.createObjectStore(VFR_IDB_STORE);
-                    }
-                };
-                req.onsuccess = () => resolve(req.result);
-                req.onerror = () => reject(req.error);
-            });
-        }
-
-        async function saveVfrSheetToDB(sheetId, blob) {
-            try {
-                const db = await openVfrDB();
-                return new Promise((resolve, reject) => {
-                    const tx = db.transaction(VFR_IDB_STORE, 'readwrite');
-                    tx.objectStore(VFR_IDB_STORE).put(blob, sheetId);
-                    tx.oncomplete = () => resolve();
-                    tx.onerror = () => reject(tx.error);
-                });
-            } catch (_) {}
-        }
-
-        async function loadStoredVfrSheets() {
-            try {
-                const db = await openVfrDB();
-                const tx = db.transaction(VFR_IDB_STORE, 'readonly');
-                const store = tx.objectStore(VFR_IDB_STORE);
-                for (const key of Object.keys(VFR_PDF_SHEETS)) {
-                    const req = store.get(key);
-                    req.onsuccess = () => {
-                        const blob = req.result;
-                        if (blob instanceof Blob) {
-                            attachBlobToSheet(key, blob);
-                        }
-                    };
-                }
-            } catch (_) {}
-        }
-
-        function attachBlobToSheet(sheetId, blob) {
-            const sheet = VFR_PDF_SHEETS[sheetId];
-            if (!sheet) return;
-            const url = URL.createObjectURL(blob);
-            const img = new Image();
-            img.onload = () => {
-                sheet.image = img;
-                sheet.loaded = true;
-                updateVfrSheetsUI();
-                renderGPSCanvas();
-            };
-            img.src = url;
-        }
-
-        function updateVfrSheetsUI() {
-            let count = 0;
-            Object.values(VFR_PDF_SHEETS).forEach(s => {
-                const badge = document.getElementById(`badge-${s.id}`);
-                if (badge) badge.classList.toggle('ready', s.loaded);
-                if (s.loaded) count++;
-            });
-            const countEl = document.getElementById('vfr-pdf-count');
-            const btn = document.getElementById('btn-vfr-pdf');
-            if (countEl) countEl.textContent = `${count}/3`;
-            if (btn) btn.classList.toggle('loaded', count > 0);
-        }
-
-        function detectSheetKeyFromFilename(filename) {
-            const lower = filename.toLowerCase();
-            if (lower.includes('li-1') || lower.includes('li1') || lower.includes('li_1')) return 'li1';
-            if (lower.includes('li-2') || lower.includes('li2') || lower.includes('li_2')) return 'li2';
-            if (lower.includes('li-3') || lower.includes('li3') || lower.includes('li_3')) return 'li3';
-            return null;
-        }
-
-        function triggerVfrPdfImport() {
-            const input = document.getElementById('vfr-pdf-input');
-            if (input) {
-                input.value = '';
-                input.click();
-            }
-        }
-
-        async function handleVfrPdfFiles(fileList) {
-            const files = Array.from(fileList || []);
-            if (files.length === 0) return;
-
-            if (typeof window.pdfjsLib === 'undefined') {
-                showToast('Motore PDF offline: attiva la rete una volta per convertire i PDF');
-                return;
-            }
-
-            window.pdfjsLib.GlobalWorkerOptions.workerSrc =
-                'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-
-            showToast('Elaborazione e ritaglio mappe VFR in corso...');
-
-            const fallbackOrder = ['li1', 'li2', 'li3'];
-            let importedCount = 0;
-
-            for (let i = 0; i < files.length; i++) {
-                const file = files[i];
-                const sheetKey = detectSheetKeyFromFilename(file.name) || fallbackOrder[i % 3];
-
-                try {
-                    const arrayBuffer = await file.arrayBuffer();
-                    const pdfDoc = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
-                    const page = await pdfDoc.getPage(1);
-
-                    // Scala 2.2x per massima nitidezza su frequenze, spazi aerei e punti VFR
-                    const viewport = page.getViewport({ scale: 2.2 });
-                    const offCanvas = document.createElement('canvas');
-                    offCanvas.width = Math.round(viewport.width);
-                    offCanvas.height = Math.round(viewport.height);
-                    const offCtx = offCanvas.getContext('2d');
-
-                    await page.render({ canvasContext: offCtx, viewport }).promise;
-
-                    const blob = await new Promise(res => offCanvas.toBlob(res, 'image/webp', 0.92));
-                    if (blob) {
-                        await saveVfrSheetToDB(sheetKey, blob);
-                        attachBlobToSheet(sheetKey, blob);
-                        importedCount++;
-                    }
-                } catch (err) {
-                    console.error('Errore rendering PDF VFR:', file.name, err);
-                }
-            }
-
-            if (importedCount > 0) {
-                gpsState.mapMode = 'ofm';
-                syncMapLayerButtonUI();
-                showToast(`${importedCount} fogli VFR calibrati e salvati offline`);
-            } else {
-                showToast('Impossibile leggere i PDF selezionati');
-            }
-        }
-
-        /* =========================================================
-           3. DATI COMPLETI DA20-C1 NORMAL PROCEDURE (15 FASI ESATTE)
+           2. DATI COMPLETI DA20-C1 NORMAL PROCEDURE (15 FASI ESATTE)
            ========================================================= */
         const STORAGE_KEY = 'da20_c1_normal_procedure_offline_v5';
 
@@ -2290,7 +2137,335 @@
         ];
 
         /* =========================================================
-           4. STATO APPLICAZIONE, NAVIGAZIONE ESCLUSIVA, GPS E PENCIL
+           2B. DATI COMPLETI EMERGENCY PROCEDURES (CH. 3 + SUPP. 1)
+           ========================================================= */
+        const EMERGENCY_DATA = [
+            {
+                code: '3.3.1',
+                title: 'Engine Failures',
+                subgroups: [
+                    {
+                        subtitle: 'A. Engine Failure During Takeoff Roll',
+                        steps: [
+                            { item: 'Throttle', action: 'IDLE' },
+                            { item: 'Brakes', action: 'As required' },
+                            { item: 'Flaps', action: 'CRUISE' },
+                            { item: 'Mixture', action: 'IDLE CUT-OFF' },
+                            { item: 'Magnetos', action: 'OFF' },
+                            { item: 'GEN/BAT', action: 'OFF' }
+                        ]
+                    },
+                    {
+                        subtitle: 'B. Engine Failure / Insufficient Power After Takeoff',
+                        steps: [
+                            { item: 'Airspeed', action: '60 KIAS' },
+                            { item: 'Throttle', action: 'FULL' },
+                            { item: 'Mixture', action: 'FULL RICH' },
+                            { item: 'Alternate Air', action: 'OPEN' },
+                            { item: 'Fuel Shut-off Valve', action: 'OPEN' },
+                            { item: 'Magnetos', action: 'BOTH' },
+                            { item: 'Electric Fuel Pump', action: 'ON' }
+                        ],
+                        note: 'If power is not immediately restored, prepare for an emergency landing (preferably straight ahead). Prior to touchdown: Mixture IDLE CUT-OFF, Fuel Shut-off Valve CLOSED, Magnetos OFF, GEN/BAT OFF, Flaps As required.'
+                    },
+                    {
+                        subtitle: 'C. Rough Engine Running in Flight',
+                        steps: [
+                            { item: 'Mixture', action: 'FULL RICH' },
+                            { item: 'Alternate Air', action: 'OPEN' },
+                            { item: 'Fuel Shut-off Valve', action: 'OPEN' },
+                            { item: 'Electric Fuel Pump', action: 'ON' },
+                            { item: 'Magnetos', action: 'Cycle L-BOTH-R-BOTH' }
+                        ],
+                        note: 'If condition does not improve, reduce power to the minimum required and land as soon as possible.'
+                    },
+                    {
+                        subtitle: 'D. Low Oil Pressure / Low Fuel Pressure',
+                        steps: [
+                            { item: 'Oil Pressure', action: 'Monitor temp / Nearest airport' },
+                            { item: 'Fuel Pressure', action: 'Electric Fuel Pump ON' }
+                        ],
+                        note: 'If oil pressure is dropping and temperature is rising, reduce power to minimum required and prepare for total engine failure. For low fuel pressure, prepare for an emergency landing.'
+                    },
+                    {
+                        subtitle: 'E. In-Flight Engine Restart',
+                        steps: [
+                            { item: 'Airspeed', action: '73 KIAS (or 137 in dive)' },
+                            { item: 'Mixture', action: 'FULL RICH' },
+                            { item: 'Fuel Shut-off Valve', action: 'OPEN' },
+                            { item: 'Electric Fuel Pump', action: 'ON' },
+                            { item: 'Primer', action: 'ON' },
+                            { item: 'Throttle', action: '~3/4 in (2 cm) forward' },
+                            { item: 'After restart', action: 'Oil P/T, Primer OFF, Elec ON' }
+                        ],
+                        note: 'WARNING: Do NOT engage the starter with a windmilling propeller (it keeps turning down to at least 60 KIAS). Dive restart if stopped: approx. 1,000 ft / 300 m altitude loss.'
+                    }
+                ]
+            },
+            {
+                code: '3.3.2',
+                title: 'Glide',
+                subgroups: [
+                    {
+                        subtitle: 'Best Glide Configuration',
+                        steps: [
+                            { item: 'Flaps', action: 'CRUISE' },
+                            { item: 'Airspeed', action: '73 KIAS (11:1 @ 800 kg)' }
+                        ]
+                    }
+                ]
+            },
+            {
+                code: '3.3.3',
+                title: 'Emergency & Precautionary Landings',
+                subgroups: [
+                    {
+                        subtitle: 'A. Emergency Landing (Engine Off)',
+                        steps: [
+                            { item: 'Airspeed', action: '60 T/O / 55 LDG / 64 CRS' },
+                            { item: 'Fuel Shut-off Valve', action: 'CLOSED' },
+                            { item: 'Mixture', action: 'IDLE CUT-OFF' },
+                            { item: 'Magnetos', action: 'OFF' },
+                            { item: 'Seatbelts / Harnesses', action: 'TIGHTENED' },
+                            { item: 'Radio Call', action: '121.5 MHz (MAYDAY)' },
+                            { item: 'Flaps', action: 'As required' },
+                            { item: 'GEN/BAT', action: 'OFF' },
+                            { item: 'Brakes', action: 'After touchdown' }
+                        ]
+                    },
+                    {
+                        subtitle: 'B. Precautionary Landing (With Engine Power)',
+                        steps: [
+                            { item: 'Reconnaissance', action: 'High (≥500 ft) & low pass' },
+                            { item: 'Radio Call', action: 'PERFORM' },
+                            { item: 'Final Approach', action: 'Pump ON, LDG, 55 KIAS' },
+                            { item: 'Nose Wheel', action: 'Keep off ground' },
+                            { item: 'After Touchdown', action: 'Full shutdown' }
+                        ]
+                    }
+                ]
+            },
+            {
+                code: '3.3.4',
+                title: 'Fire and Smoke',
+                subgroups: [
+                    {
+                        subtitle: 'A. Engine Fire During Ground Start (Engine Started)',
+                        steps: [
+                            { item: 'Throttle', action: '1,800 RPM (few min)' },
+                            { item: 'Engine', action: 'Shut down & inspect' }
+                        ]
+                    },
+                    {
+                        subtitle: 'B. Engine Fire During Ground Start (Did Not Start)',
+                        steps: [
+                            { item: 'Starter', action: 'Continue cranking' },
+                            { item: 'Throttle', action: 'FULL' },
+                            { item: 'Mixture', action: 'IDLE CUT-OFF' },
+                            { item: 'Fuel Shut-off Valve', action: 'CLOSED' },
+                            { item: 'Cabin Heat / Pump / GEN-BAT', action: 'OFF' },
+                            { item: 'EPU Switch (Supp. 1)', action: 'OFF' },
+                            { item: 'Magnetos', action: 'OFF' },
+                            { item: 'Evacuate & Extinguish', action: 'PERFORM' }
+                        ]
+                    },
+                    {
+                        subtitle: 'C. Engine Fire in Flight',
+                        steps: [
+                            { item: 'Fuel Shut-off Valve', action: 'CLOSED' },
+                            { item: 'Cabin Heat', action: 'CLOSED' },
+                            { item: 'Airspeed', action: '73 KIAS (or blow out)' },
+                            { item: 'Electric Fuel Pump', action: 'OFF' },
+                            { item: 'Landing', action: 'Engine-off emergency' }
+                        ]
+                    },
+                    {
+                        subtitle: 'D. Electrical Fire / Smoke in Flight',
+                        steps: [
+                            { item: 'GEN/BAT', action: 'OFF' },
+                            { item: 'Cabin Air', action: 'OPEN' },
+                            { item: 'Fire Extinguisher', action: 'If smoke persists' },
+                            { item: 'Recovery (if needed)', action: 'Pull CBs, reset & monitor' }
+                        ],
+                        note: 'If fire extinguishes and electrical power is required: Avionics & Consumers OFF, pull all Circuit Breakers, then reset progressively while monitoring voltmeter/ammeter. Land as soon as possible.'
+                    },
+                    {
+                        subtitle: 'E. Electrical Fire / Smoke on the Ground',
+                        steps: [
+                            { item: 'GEN/BAT', action: 'OFF' },
+                            { item: 'If engine running', action: 'Shutdown, canopy, ext.' }
+                        ]
+                    },
+                    {
+                        subtitle: 'F. Cabin Fire in Flight',
+                        steps: [
+                            { item: 'GEN/BAT', action: 'OFF' },
+                            { item: 'Cabin Air', action: 'OPEN' },
+                            { item: 'Cabin Heat', action: 'CLOSED' },
+                            { item: 'Fire Extinguisher', action: 'Use & ventilate' },
+                            { item: 'Landing', action: 'As soon as possible' }
+                        ]
+                    }
+                ]
+            },
+            {
+                code: '3.3.5',
+                title: 'Icing',
+                subgroups: [
+                    {
+                        subtitle: 'Immediate Actions',
+                        steps: [
+                            { item: 'Icing Zone', action: 'EXIT IMMEDIATELY' },
+                            { item: 'Flight Controls', action: 'Move gently' },
+                            { item: 'Alternate Air', action: 'ON' },
+                            { item: 'RPM', action: 'Increase (within limits)' },
+                            { item: 'Defrost', action: 'ON' }
+                        ],
+                        note: 'Anticipate higher stall speeds and possible instrument errors.'
+                    }
+                ]
+            },
+            {
+                code: '3.3.6',
+                title: 'Recovery from Unintentional Spin',
+                subgroups: [
+                    {
+                        subtitle: 'Recovery Sequence',
+                        steps: [
+                            { item: 'Throttle', action: 'IDLE' },
+                            { item: 'Rudder', action: 'Full opposite to spin' },
+                            { item: 'Control Stick', action: 'Forward until stop' },
+                            { item: 'Rudder', action: 'NEUTRAL' },
+                            { item: 'Flaps', action: 'CRUISE' },
+                            { item: 'Recovery', action: 'Gentle pull-out (≤ VNE)' }
+                        ]
+                    }
+                ]
+            },
+            {
+                code: '3.3.7',
+                title: 'Defective Main Landing Gear Tire',
+                subgroups: [
+                    {
+                        subtitle: 'Landing Technique',
+                        steps: [
+                            { item: 'Flaps', action: 'LDG' },
+                            { item: 'Touchdown Side', action: 'Opposite damaged tire' },
+                            { item: 'Wing / Aileron', action: 'Low/full to good side' },
+                            { item: 'Nose Wheel', action: 'Lower ASAP' }
+                        ]
+                    }
+                ]
+            },
+            {
+                code: '3.3.8',
+                title: 'Electrical System Failures',
+                subgroups: [
+                    {
+                        subtitle: 'A. Total Electrical Failure',
+                        steps: [
+                            { item: 'Battery CB', action: 'Check / Reset' },
+                            { item: 'GEN/BAT', action: 'ON (OFF if no restore)' },
+                            { item: 'Landing', action: 'Nearest suitable airport' }
+                        ]
+                    },
+                    {
+                        subtitle: 'B. Generator Failure',
+                        steps: [
+                            { item: 'GEN/BAT', action: 'Cycle OFF – ON' },
+                            { item: 'GEN & GEN CTRL CBs', action: 'Check / Reset' },
+                            { item: 'Non-essential Loads', action: 'OFF' },
+                            { item: 'Ammeter / Voltmeter', action: 'Monitor (~30 min @ 20 A)' }
+                        ]
+                    },
+                    {
+                        subtitle: 'C. Low Voltage (Yellow / Red Arc)',
+                        steps: [
+                            { item: 'On Ground', action: '≤1,100 RPM, reduce loads' },
+                            { item: 'In Flight', action: 'Manage as GEN failure' },
+                            { item: 'Red Arc', action: 'Nearest suitable airport' }
+                        ]
+                    }
+                ]
+            },
+            {
+                code: '3.3.9',
+                title: 'Flap Failure',
+                subgroups: [
+                    {
+                        subtitle: 'Verification & Approach',
+                        steps: [
+                            { item: 'Flap Position', action: 'Verify visually' },
+                            { item: 'Airspeed', action: 'Within white arc' },
+                            { item: 'Selector Switch', action: 'TEST' },
+                            { item: 'CRUISE only', action: '+10 kt, shallow app.' },
+                            { item: 'T/O only', action: 'Normal spd, shallow app.' },
+                            { item: 'LDG only', action: 'Normal approach' }
+                        ]
+                    }
+                ]
+            },
+            {
+                code: '3.3.10',
+                title: 'Stuck Starter Relay',
+                subgroups: [
+                    {
+                        subtitle: 'Immediate Actions',
+                        steps: [
+                            { item: 'Throttle', action: 'IDLE' },
+                            { item: 'Mixture', action: 'IDLE CUT-OFF' },
+                            { item: 'Magnetos', action: 'OFF' },
+                            { item: 'Flight', action: 'Terminate & maintenance' }
+                        ]
+                    }
+                ]
+            },
+            {
+                code: '3.3.11',
+                title: 'Avionics Failure',
+                subgroups: [
+                    {
+                        subtitle: 'Troubleshooting',
+                        steps: [
+                            { item: 'CBs & Avionics Master', action: 'Check / Reset' },
+                            { item: 'No Reception', action: 'PTT, squelch, headset' },
+                            { item: 'No Transmission', action: 'Freq, handheld mic, NORDO' }
+                        ]
+                    }
+                ]
+            },
+            {
+                code: '3.3.12',
+                title: 'Trim Failure',
+                subgroups: [
+                    {
+                        subtitle: 'Jammed & Runaway',
+                        steps: [
+                            { item: 'Jammed Trim', action: 'CB, rocker, wait 5 min' },
+                            { item: 'Trim Runaway', action: 'Control, pull Trim CB' }
+                        ]
+                    }
+                ]
+            },
+            {
+                code: '3.3.13',
+                title: 'Instrument Panel Lighting Failure',
+                subgroups: [
+                    {
+                        subtitle: 'Immediate Actions',
+                        steps: [
+                            { item: 'Map Light', action: 'ON' },
+                            { item: 'Lighting & Rheostat', action: 'Cycle / MAX' },
+                            { item: 'Circuit Breaker', action: 'CHECK' },
+                            { item: 'Backup', action: 'Flashlight / Elec watch' }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        /* =========================================================
+           3. STATO APPLICAZIONE, NAVIGAZIONE ESCLUSIVA, GPS E PENCIL
            ========================================================= */
         const DEFAULT_COMMS = {
             atis: '',
@@ -2323,7 +2498,6 @@
         let activeStroke = null;
         let activePointerId = null;
 
-        // Stato Live GPS Maps (Default: Aeroporto di Forlì LIPK - Foglio LI-3)
         const gpsState = {
             mode: 'standby',
             watchId: null,
@@ -2333,9 +2507,9 @@
             gsKt: null,
             altFt: null,
             hdg: 120,
-            zoom: 11,
+            zoom: 13,
             centered: true,
-            mapMode: 'ofm', // 'ofm' (LI-1 + LI-2 + LI-3 senza sovrapposizioni) | 'topo' | 'radar'
+            useTiles: true,
             panOffsetX: 0,
             panOffsetY: 0,
             track: [],
@@ -2348,16 +2522,9 @@
             initCommsPanel();
             initPencilScratchpad();
             initGPSMap();
-            loadStoredVfrSheets();
             renderHome();
             setupSearch();
             updateConnectionIndicator();
-
-            const pdfInput = document.getElementById('vfr-pdf-input');
-            if (pdfInput) {
-                pdfInput.addEventListener('change', (e) => handleVfrPdfFiles(e.target.files));
-            }
-
             window.addEventListener('online', () => {
                 updateConnectionIndicator();
                 renderGPSCanvas();
@@ -2394,8 +2561,67 @@
             showView('detail-view');
         }
 
+        function openEmergencyView() {
+            const searchEl = document.getElementById('emergency-search');
+            if (searchEl) searchEl.value = '';
+            renderEmergencyView('');
+            showView('emergency-view');
+        }
+
+        function renderEmergencyView(query = '') {
+            const container = document.getElementById('emergency-list-container');
+            if (!container) return;
+
+            const q = (query || '').trim().toLowerCase();
+            container.innerHTML = '';
+
+            const filtered = EMERGENCY_DATA.filter(sec => {
+                if (!q) return true;
+                if (sec.title.toLowerCase().includes(q) || sec.code.toLowerCase().includes(q)) return true;
+                return sec.subgroups.some(sg =>
+                    sg.subtitle.toLowerCase().includes(q) ||
+                    (sg.note && sg.note.toLowerCase().includes(q)) ||
+                    sg.steps.some(st => st.item.toLowerCase().includes(q) || st.action.toLowerCase().includes(q))
+                );
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = '<div style="padding: 20px; text-align: center; color: var(--text-secondary); font-size: 14px;">Nessuna procedura d\'emergenza trovata</div>';
+                return;
+            }
+
+            filtered.forEach(sec => {
+                const card = document.createElement('div');
+                card.className = 'emergency-card';
+
+                const subgroupsHtml = sec.subgroups.map(sg => {
+                    const stepsHtml = sg.steps.map(st => `
+                        <div class="emergency-step">
+                            <span>${escapeHtml(st.item)}</span>
+                            <span class="action-pill critical">${escapeHtml(st.action)}</span>
+                        </div>
+                    `).join('');
+                    const noteHtml = sg.note ? `<div class="emergency-note">${escapeHtml(sg.note)}</div>` : '';
+                    return `
+                        <div class="emergency-subtitle">${escapeHtml(sg.subtitle)}</div>
+                        <div>${stepsHtml}</div>
+                        ${noteHtml}
+                    `;
+                }).join('');
+
+                card.innerHTML = `
+                    <div class="emergency-card-title">
+                        <span>${escapeHtml(sec.title)}</span>
+                        <span class="aircraft-badge" style="background: rgba(255,59,48,0.14); color: var(--ios-red);">${escapeHtml(sec.code)}</span>
+                    </div>
+                    ${subgroupsHtml}
+                `;
+                container.appendChild(card);
+            });
+        }
+
         /* =========================================================
-           5. LIVE GPS MAPS + MOSAICO NON-SOVRAPPOSTO LI-1 / LI-2 / LI-3
+           4. LIVE GPS MAP & TELEMETRY
            ========================================================= */
         function initGPSMap() {
             const canvas = document.getElementById('gps-radar-canvas');
@@ -2519,7 +2745,7 @@
                 step++;
                 gpsState.hdg = (gpsState.hdg + 2.2) % 360;
                 const rad = (gpsState.hdg * Math.PI) / 180;
-                const distDeg = 0.00055;
+                const distDeg = 0.00042;
                 gpsState.lat += Math.cos(rad) * distDeg;
                 gpsState.lon += (Math.sin(rad) * distDeg) / Math.cos((gpsState.lat * Math.PI) / 180);
                 gpsState.gsKt = Math.round(90 + Math.sin(step * 0.25) * 4);
@@ -2567,41 +2793,16 @@
         }
 
         function zoomMap(delta) {
-            gpsState.zoom = Math.min(Math.max(gpsState.zoom + delta, 7), 15);
+            gpsState.zoom = Math.min(Math.max(gpsState.zoom + delta, 8), 16);
             renderGPSCanvas();
-        }
-
-        function syncMapLayerButtonUI() {
-            const btn = document.getElementById('btn-map-layer');
-            const attr = document.getElementById('map-attribution-link');
-            const badges = document.getElementById('map-sheet-badges');
-
-            if (gpsState.mapMode === 'ofm') {
-                if (btn) { btn.textContent = 'VFR'; btn.classList.add('active'); }
-                if (attr) { attr.textContent = 'VFR Italia (LI-1 • LI-2 • LI-3)'; attr.href = 'https://www.openflightmaps.org'; }
-                if (badges) badges.classList.remove('hidden');
-            } else if (gpsState.mapMode === 'topo') {
-                if (btn) { btn.textContent = 'TOPO'; btn.classList.remove('active'); }
-                if (attr) { attr.textContent = '© OpenStreetMap · © OpenTopoMap'; attr.href = 'https://opentopomap.org/about'; }
-                if (badges) badges.classList.add('hidden');
-            } else {
-                if (btn) { btn.textContent = 'RDR'; btn.classList.remove('active'); }
-                if (attr) { attr.textContent = 'Radar Vettoriale Offline'; attr.href = '#'; }
-                if (badges) badges.classList.add('hidden');
-            }
         }
 
         function toggleMapLayerMode() {
-            const order = ['ofm', 'topo', 'radar'];
-            const nextIdx = (order.indexOf(gpsState.mapMode) + 1) % order.length;
-            gpsState.mapMode = order[nextIdx];
-            syncMapLayerButtonUI();
-
-            if (gpsState.mapMode === 'ofm') showToast('Cartina VFR LI-1 / LI-2 / LI-3 (Senza sovrapposizioni)');
-            else if (gpsState.mapMode === 'topo') showToast('Cartina Topografica (OpenTopoMap)');
-            else showToast('Vista Radar Vettoriale Offline');
-
+            gpsState.useTiles = !gpsState.useTiles;
+            const btn = document.getElementById('btn-map-layer');
+            if (btn) btn.textContent = gpsState.useTiles ? 'M' : 'R';
             renderGPSCanvas();
+            showToast(gpsState.useTiles ? 'Vista Mappa Cartografica' : 'Vista Radar Vettoriale');
         }
 
         function updateGPSStatusUI() {
@@ -2667,188 +2868,27 @@
             return { x, y };
         }
 
-        /* Rendering georeferenziato e ritagliato senza sovrapposizioni dei 3 fogli PDF */
-        function drawNonOverlappingVfrPdfSheets(ctx, w, h, topLeftWorldX, topLeftWorldY, zoom, isDark) {
-            let anyDrawn = false;
-            const orderedIds = ['li1', 'li2', 'li3'];
-
-            orderedIds.forEach(id => {
-                const sheet = VFR_PDF_SHEETS[id];
-                if (!sheet || !sheet.loaded || !sheet.image) return;
-
-                // Rettangolo di ritaglio esclusivo (senza sovrapposizioni tra LI-1, LI-2, LI-3)
-                const clipNW = latLonToWorldPx(sheet.clipGeoBounds.north, sheet.clipGeoBounds.west, zoom);
-                const clipSE = latLonToWorldPx(sheet.clipGeoBounds.south, sheet.clipGeoBounds.east, zoom);
-
-                const clipX = clipNW.x - topLeftWorldX;
-                const clipY = clipNW.y - topLeftWorldY;
-                const clipW = clipSE.x - clipNW.x;
-                const clipH = clipSE.y - clipNW.y;
-
-                // Salta il disegno se il foglio è fuori dall'area visibile
-                if (clipX + clipW < 0 || clipX > w || clipY + clipH < 0 || clipY > h) return;
-
-                // Rettangolo completo del foglio PDF proiettato in Web Mercator
-                const fullNW = latLonToWorldPx(sheet.fullGeoBounds.north, sheet.fullGeoBounds.west, zoom);
-                const fullSE = latLonToWorldPx(sheet.fullGeoBounds.south, sheet.fullGeoBounds.east, zoom);
-
-                const drawX = fullNW.x - topLeftWorldX;
-                const drawY = fullNW.y - topLeftWorldY;
-                const drawW = fullSE.x - fullNW.x;
-                const drawH = fullSE.y - fullNW.y;
-
-                ctx.save();
-                ctx.beginPath();
-                ctx.rect(clipX, clipY, clipW, clipH);
-                ctx.clip();
-
-                ctx.drawImage(sheet.image, drawX, drawY, drawW, drawH);
-
-                if (isDark) {
-                    ctx.fillStyle = 'rgba(6, 19, 34, 0.24)';
-                    ctx.fillRect(clipX, clipY, clipW, clipH);
-                }
-
-                // Linea sottile di giunzione meridiano (009°30'E / 011°30'E)
-                ctx.strokeStyle = 'rgba(2, 132, 199, 0.55)';
-                ctx.lineWidth = 1;
-                ctx.strokeRect(clipX, clipY, clipW, clipH);
-
-                ctx.restore();
-                anyDrawn = true;
-            });
-
-            return anyDrawn;
-        }
-
-        const TILE_CACHE_NAME = 'da20-c1-map-tiles-v1';
-
-        function getTopoTile(z, x, y) {
-            if (z > 17) return null;
+        function getMapTile(z, x, y) {
             const maxTile = Math.pow(2, z);
             const wrappedX = ((x % maxTile) + maxTile) % maxTile;
             if (y < 0 || y >= maxTile) return null;
 
-            const key = `topo_${z}_${wrappedX}_${y}`;
-            if (gpsState.tileCache.has(key)) return gpsState.tileCache.get(key);
-
-            const sub = ['a', 'b', 'c'][(wrappedX + y) % 3];
-            const url = `https://${sub}.tile.opentopomap.org/${z}/${wrappedX}/${y}.png`;
-            const img = new Image();
-
-            if (navigator.onLine) {
-                img.onload = () => renderGPSCanvas();
-                img.onerror = () => gpsState.tileCache.set(key, null);
-                img.src = url;
+            const key = `otm_${z}_${wrappedX}_${y}`;
+            if (gpsState.tileCache.has(key)) {
+                return gpsState.tileCache.get(key);
             }
+
+            if (!navigator.onLine) return null;
+            if (z > 17) return null;
+
+            const img = new Image();
+            img.crossOrigin = 'anonymous';
+            const sub = ['a', 'b', 'c'][(wrappedX + y) % 3];
+            img.src = `https://${sub}.tile.opentopomap.org/${z}/${wrappedX}/${y}.png`;
+            img.onload = () => renderGPSCanvas();
+            img.onerror = () => { gpsState.tileCache.set(key, null); };
             gpsState.tileCache.set(key, img);
             return img;
-        }
-
-        /* Base vettoriale VFR Italia offline (usata come sfondo sotto/intorno ai fogli PDF) */
-        const VFR_AIRFIELDS = [
-            { icao: 'LIPK', name: 'FORLI', lat: 44.1948, lon: 12.0701, rwy: '12/30', qfu: 118, len: 2560, twr: '118.700', elev: 97, atzNm: 5 },
-            { icao: 'LIPC', name: 'CERVIA MIL', lat: 44.2242, lon: 12.3072, rwy: '11/29', qfu: 112, len: 2990, twr: '122.100', elev: 20, atzNm: 5 },
-            { icao: 'LIDR', name: 'RAVENNA', lat: 44.3642, lon: 12.2236, rwy: '08/26', qfu: 83, len: 1200, twr: '122.600', elev: 13, atzNm: 3 },
-            { icao: 'LIPR', name: 'RIMINI', lat: 44.0203, lon: 12.6117, rwy: '13/31', qfu: 131, len: 2996, twr: '118.450', elev: 41, atzNm: 5 },
-            { icao: 'LIPE', name: 'BOLOGNA', lat: 44.5354, lon: 11.2887, rwy: '12/30', qfu: 119, len: 2800, twr: '120.100', elev: 123, atzNm: 5 },
-            { icao: 'LIPF', name: 'FERRARA', lat: 44.8150, lon: 11.6130, rwy: '09/27', qfu: 92, len: 800, twr: '122.500', elev: 30, atzNm: 2.5 },
-            { icao: 'LIPZ', name: 'VENEZIA', lat: 45.5053, lon: 12.3519, rwy: '04R/22L', qfu: 41, len: 3300, twr: '120.200', elev: 7, atzNm: 5 },
-            { icao: 'LIRQ', name: 'FIRENZE', lat: 43.8100, lon: 11.2051, rwy: '05/23', qfu: 48, len: 1750, twr: '118.300', elev: 142, atzNm: 4 },
-            { icao: 'LIML', name: 'MILANO LINATE', lat: 45.4451, lon: 9.2767, rwy: '18/36', qfu: 176, len: 2442, twr: '118.100', elev: 353, atzNm: 5 }
-        ];
-
-        const VFR_WAYPOINTS = [
-            { code: 'FKE1', name: 'BERTINORO', lat: 44.1483, lon: 12.1333, compulsory: true },
-            { code: 'FKN1', name: 'VILLAFRANCA', lat: 44.2480, lon: 12.0250, compulsory: true },
-            { code: 'FKW1', name: 'FAENZA', lat: 44.2850, lon: 11.8830, compulsory: true },
-            { code: 'FKE2', name: 'CESENA', lat: 44.1390, lon: 12.2430, compulsory: true },
-            { code: 'RNE1', name: 'PUNTA MARINA', lat: 44.4420, lon: 12.2950, compulsory: true },
-            { code: 'RMN1', name: 'BELLARIA', lat: 44.1460, lon: 12.4680, compulsory: true },
-            { code: 'BOE1', name: 'IMOLA', lat: 44.3530, lon: 11.7140, compulsory: true }
-        ];
-
-        function drawOfflineVFRFallback(ctx, w, h, topLeftWorldX, topLeftWorldY, zoom, isDark, pxPerNM) {
-            ctx.save();
-            ctx.fillStyle = isDark ? '#081829' : '#F4F6EE';
-            ctx.fillRect(0, 0, w, h);
-
-            // Reticolo meridiano ogni 30' (inclusi i tagli 009°30'E e 011°30'E)
-            ctx.strokeStyle = isDark ? 'rgba(148, 163, 184, 0.2)' : 'rgba(100, 116, 139, 0.24)';
-            ctx.lineWidth = 0.9;
-            for (let lat = 43.0; lat <= 46.5; lat += 0.5) {
-                const y = latLonToWorldPx(lat, 12.0, zoom).y - topLeftWorldY;
-                if (y >= 0 && y <= h) {
-                    ctx.beginPath();
-                    ctx.moveTo(0, y);
-                    ctx.lineTo(w, y);
-                    ctx.stroke();
-                }
-            }
-            for (let lon = 6.5; lon <= 14.0; lon += 0.5) {
-                const x = latLonToWorldPx(44.0, lon, zoom).x - topLeftWorldX;
-                if (x >= 0 && x <= w) {
-                    ctx.beginPath();
-                    ctx.moveTo(x, 0);
-                    ctx.lineTo(x, h);
-                    ctx.stroke();
-                }
-            }
-
-            VFR_AIRFIELDS.forEach(af => {
-                const wp = latLonToWorldPx(af.lat, af.lon, zoom);
-                const sx = wp.x - topLeftWorldX;
-                const sy = wp.y - topLeftWorldY;
-                if (sx < -140 || sx > w + 140 || sy < -140 || sy > h + 140) return;
-
-                const atzPx = af.atzNm * pxPerNM;
-                if (atzPx > 10) {
-                    ctx.save();
-                    ctx.strokeStyle = isDark ? 'rgba(56, 189, 248, 0.7)' : 'rgba(3, 105, 161, 0.65)';
-                    ctx.fillStyle = isDark ? 'rgba(56, 189, 248, 0.08)' : 'rgba(2, 132, 199, 0.07)';
-                    ctx.lineWidth = 1.4;
-                    ctx.setLineDash([6, 4]);
-                    ctx.beginPath();
-                    ctx.arc(sx, sy, atzPx, 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.stroke();
-                    ctx.restore();
-                }
-
-                const rwyPx = Math.max(12, Math.min(34, (af.len / 1852) * pxPerNM));
-                ctx.save();
-                ctx.translate(sx, sy);
-                ctx.rotate((af.qfu * Math.PI) / 180);
-                ctx.fillStyle = isDark ? '#F8FAFC' : '#1E293B';
-                ctx.fillRect(-2.2, -rwyPx / 2, 4.4, rwyPx);
-                ctx.restore();
-
-                ctx.fillStyle = isDark ? '#7DD3FC' : '#0369A1';
-                ctx.font = 'bold 10px "SF Mono", monospace';
-                ctx.textAlign = 'left';
-                ctx.fillText(`${af.icao} ${af.name} (${af.twr})`, sx + 8, sy - 4);
-            });
-
-            VFR_WAYPOINTS.forEach(wpItem => {
-                const wp = latLonToWorldPx(wpItem.lat, wpItem.lon, zoom);
-                const sx = wp.x - topLeftWorldX;
-                const sy = wp.y - topLeftWorldY;
-                if (sx < -80 || sx > w + 80 || sy < -80 || sy > h + 80) return;
-
-                ctx.save();
-                ctx.fillStyle = isDark ? '#F472B6' : '#BE185D';
-                ctx.beginPath();
-                ctx.moveTo(sx, sy - 6);
-                ctx.lineTo(sx + 5.5, sy + 4.5);
-                ctx.lineTo(sx - 5.5, sy + 4.5);
-                ctx.closePath();
-                ctx.fill();
-                ctx.font = 'bold 8.5px "SF Mono", monospace';
-                ctx.fillText(`${wpItem.code} ${wpItem.name}`, sx + 8, sy + 3);
-                ctx.restore();
-            });
-
-            ctx.restore();
         }
 
         function renderGPSCanvas() {
@@ -2875,17 +2915,9 @@
             const topLeftWorldX = centerWorld.x - w / 2 - offsetX;
             const topLeftWorldY = centerWorld.y - h / 2 - offsetY;
 
-            const metersPerPx = (156543.03392 * Math.cos((gpsState.lat * Math.PI) / 180)) / Math.pow(2, gpsState.zoom);
-            const pxPerNM = 1852 / metersPerPx;
+            let anyTileDrawn = false;
 
-            let anyMapDrawn = false;
-
-            if (gpsState.mapMode === 'ofm') {
-                // Base vettoriale VFR di supporto + fogli PDF LI-1, LI-2, LI-3 ritagliati senza sovrapposizioni
-                drawOfflineVFRFallback(ctx, w, h, topLeftWorldX, topLeftWorldY, gpsState.zoom, isDark, pxPerNM);
-                const pdfDrawn = drawNonOverlappingVfrPdfSheets(ctx, w, h, topLeftWorldX, topLeftWorldY, gpsState.zoom, isDark);
-                anyMapDrawn = true;
-            } else if (gpsState.mapMode === 'topo') {
+            if (gpsState.useTiles && navigator.onLine) {
                 const startTileX = Math.floor(topLeftWorldX / 256);
                 const endTileX = Math.floor((topLeftWorldX + w) / 256);
                 const startTileY = Math.floor(topLeftWorldY / 256);
@@ -2893,12 +2925,22 @@
 
                 for (let tx = startTileX; tx <= endTileX; tx++) {
                     for (let ty = startTileY; ty <= endTileY; ty++) {
-                        const tileImg = getTopoTile(gpsState.zoom, tx, ty);
+                        const tileImg = getMapTile(gpsState.zoom, tx, ty);
                         if (tileImg && tileImg.complete && tileImg.naturalWidth > 0) {
                             const drawX = Math.round(tx * 256 - topLeftWorldX);
                             const drawY = Math.round(ty * 256 - topLeftWorldY);
                             ctx.drawImage(tileImg, drawX, drawY, 256, 256);
-                            anyMapDrawn = true;
+                            if (isDark) {
+                                ctx.save();
+                                ctx.globalCompositeOperation = 'difference';
+                                ctx.fillStyle = '#FFFFFF';
+                                ctx.fillRect(drawX, drawY, 256, 256);
+                                ctx.globalCompositeOperation = 'source-over';
+                                ctx.fillStyle = 'rgba(6, 19, 34, 0.35)';
+                                ctx.fillRect(drawX, drawY, 256, 256);
+                                ctx.restore();
+                            }
+                            anyTileDrawn = true;
                         }
                     }
                 }
@@ -2907,16 +2949,19 @@
             const acX = w / 2 + offsetX;
             const acY = h / 2 + offsetY;
 
-            // Anelli distanza NM e Rosa dei Venti
-            const ringStepNM = gpsState.zoom >= 13 ? 2 : (gpsState.zoom >= 11 ? 5 : 10);
+            const metersPerPx = (156543.03392 * Math.cos((gpsState.lat * Math.PI) / 180)) / Math.pow(2, gpsState.zoom);
+            const pxPerNM = 1852 / metersPerPx;
+            const ringStepNM = gpsState.zoom >= 14 ? 1 : (gpsState.zoom >= 12 ? 2 : 5);
 
             ctx.save();
-            ctx.strokeStyle = isDark ? 'rgba(56, 189, 248, 0.35)' : 'rgba(2, 132, 199, 0.35)';
-            ctx.fillStyle = isDark ? 'rgba(125, 211, 252, 0.85)' : 'rgba(10, 37, 64, 0.8)';
+            ctx.strokeStyle = anyTileDrawn
+                ? (isDark ? 'rgba(56, 189, 248, 0.24)' : 'rgba(2, 132, 199, 0.22)')
+                : (isDark ? 'rgba(56, 189, 248, 0.28)' : 'rgba(2, 132, 199, 0.24)');
+            ctx.fillStyle = isDark ? 'rgba(125, 211, 252, 0.78)' : 'rgba(10, 37, 64, 0.72)';
             ctx.font = 'bold 9px "SF Mono", monospace';
             ctx.lineWidth = 1;
 
-            if (!anyMapDrawn) {
+            if (!anyTileDrawn) {
                 const gridStep = 36;
                 for (let gx = (acX % gridStep); gx < w; gx += gridStep) {
                     ctx.beginPath();
@@ -2945,23 +2990,21 @@
                 }
             }
 
-            // Rosa dei Venti Nord
-            ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.75)';
             ctx.beginPath();
-            ctx.arc(20, 20, 12, 0, Math.PI * 2);
+            ctx.arc(22, 22, 13, 0, Math.PI * 2);
             ctx.fill();
             ctx.fillStyle = '#38BDF8';
             ctx.textAlign = 'center';
-            ctx.fillText('N', 20, 17);
+            ctx.fillText('N', 22, 19);
             ctx.fillStyle = '#FFFFFF';
-            ctx.fillText('↑', 20, 27);
+            ctx.fillText('↑', 22, 29);
             ctx.restore();
 
-            // Scia Breadcrumb Traccia GPS
             if (gpsState.track.length > 1) {
                 ctx.save();
                 ctx.strokeStyle = '#34C759';
-                ctx.lineWidth = 3.2;
+                ctx.lineWidth = 3;
                 ctx.lineCap = 'round';
                 ctx.lineJoin = 'round';
                 ctx.beginPath();
@@ -2976,28 +3019,27 @@
                 ctx.restore();
             }
 
-            // Simbolo Aeromobile DA20-C1 orientato sulla prua
             ctx.save();
             ctx.translate(acX, acY);
             ctx.rotate((gpsState.hdg * Math.PI) / 180);
 
             ctx.strokeStyle = '#FF9500';
-            ctx.lineWidth = 1.8;
+            ctx.lineWidth = 1.6;
             ctx.setLineDash([4, 3]);
             ctx.beginPath();
             ctx.moveTo(0, -10);
-            ctx.lineTo(0, -52);
+            ctx.lineTo(0, -48);
             ctx.stroke();
             ctx.setLineDash([]);
 
-            ctx.fillStyle = 'rgba(2, 132, 199, 0.25)';
+            ctx.fillStyle = 'rgba(2, 132, 199, 0.24)';
             ctx.beginPath();
             ctx.arc(0, 0, 15, 0, Math.PI * 2);
             ctx.fill();
 
             ctx.fillStyle = '#FF9500';
             ctx.strokeStyle = '#FFFFFF';
-            ctx.lineWidth = 1.5;
+            ctx.lineWidth = 1.4;
             ctx.beginPath();
             ctx.moveTo(0, -12);
             ctx.lineTo(3, -4);
@@ -3022,7 +3064,7 @@
         }
 
         /* =========================================================
-           6. FREQUENCIES & TOWER CLEARANCE
+           5. FREQUENCIES & TOWER CLEARANCE
            ========================================================= */
         function initCommsPanel() {
             const inputs = document.querySelectorAll('[data-comm]');
@@ -3116,7 +3158,7 @@
         }
 
         /* =========================================================
-           7. SCRATCHPAD APPLE PENCIL
+           6. SCRATCHPAD APPLE PENCIL
            ========================================================= */
         function initPencilScratchpad() {
             if (!Array.isArray(appState.comms.pencilStrokes)) {
@@ -3370,7 +3412,7 @@
         }
 
         /* =========================================================
-           8. STATO, TEMA E RENDERING HOME / DETTAGLIO FASI
+           7. STATO, TEMA E RENDERING HOME / DETTAGLIO FASI
            ========================================================= */
         function updateConnectionIndicator() {
             const label = document.getElementById('offline-status-text');
